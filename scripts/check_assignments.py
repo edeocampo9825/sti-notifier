@@ -1,109 +1,148 @@
 import json
 import os
-import re
-import urllib.request
-from datetime import datetime, timezone, timedelta
-from pywebpush import webpush, WebPushException
+from datetime import date, datetime, timedelta, timezone
+import requests
+from icalendar import Calendar
+from pywebpush import WebPushException, webpush
 
-ICAL_URL = os.environ.get("ICAL_URL", "").replace("webcal://", "https://").strip()
-VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
-PUSH_SUBSCRIPTION = os.environ.get("PUSH_SUBSCRIPTION", "").strip()
-DATA_FILE = "data/assignments.json"
 PHT = timezone(timedelta(hours=8))
+OUTPUT_PATH = "data/assignments.json"
 
-def parse_ics_dt(raw):
-    clean = re.sub(r"[^0-9T]", "", raw)
-    try:
-        if "T" in clean:
-            dt = datetime.strptime(clean[:15], "%Y%m%dT%H%M%S")
-            dt = dt.replace(tzinfo=timezone.utc).astimezone(PHT) if raw.endswith("Z") else dt.replace(tzinfo=PHT)
-            return dt.strftime("%b %d, %I:%M %p"), dt.isoformat()
-        dt = datetime.strptime(clean[:8], "%Y%m%d").replace(hour=23, minute=59, tzinfo=PHT)
-        return dt.strftime("%b %d, %Y"), dt.isoformat()
-    except ValueError:
-        return raw, ""
 
-def split_course_title(summary):
-    clean = summary.replace("\\,", ",").strip()
-    m = re.search(r"^(.*?)\s*[\[\(]([^\]\)]+)[\]\)]$", clean)
-    if m:
-        return m.group(1).strip(), m.group(2).strip()
-    return clean, "STI eLMS"
+def extract_course(component) -> str:
+    categories = component.get("categories")
+    if categories:
+        if isinstance(categories, list):
+            first = categories[0]
+            if hasattr(first, "cats") and first.cats:
+                return str(first.cats[0]).strip()
+            return str(first).strip()
+        if hasattr(categories, "cats") and categories.cats:
+            return str(categories.cats[0]).strip()
 
-def fetch_events(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        raw = resp.read().decode("utf-8", errors="ignore")
-    unfolded = re.sub(r"\r?\n[ \t]", "", raw)
-    events = []
-    for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", unfolded, flags=re.DOTALL):
-        uid = re.search(r"^UID(?:;[^:]*)?:(.*)$", block, flags=re.MULTILINE)
-        summary = re.search(r"^SUMMARY(?:;[^:]*)?:(.*)$", block, flags=re.MULTILINE)
-        dtend = re.search(r"^DTEND(?:;[^:]*)?:(.*)$", block, flags=re.MULTILINE)
-        dtstart = re.search(r"^DTSTART(?:;[^:]*)?:(.*)$", block, flags=re.MULTILINE)
-        if uid and summary:
-            raw_due = (dtend or dtstart).group(1).strip() if (dtend or dtstart) else ""
-            due_label, due_iso = parse_ics_dt(raw_due) if raw_due else ("No due date", "")
-            title, course = split_course_title(summary.group(1))
-            events.append({
-                "uid": uid.group(1).strip(),
-                "course": course,
+    description = str(component.get("description", "")).strip()
+    if description:
+        first_line = description.splitlines()[0].strip()
+        if first_line and len(first_line) < 80:
+            return first_line
+
+    return "STI eLMS"
+
+
+def parse_due_datetime(dt_prop) -> datetime:
+    raw_dt = dt_prop.dt
+    if isinstance(raw_dt, datetime):
+        if raw_dt.tzinfo is None:
+            raw_dt = raw_dt.replace(tzinfo=timezone.utc)
+        return raw_dt.astimezone(PHT)
+    if isinstance(raw_dt, date):
+        return datetime(raw_dt.year, raw_dt.month, raw_dt.day, 23, 59, tzinfo=PHT)
+    raise ValueError(f"Unsupported date value: {raw_dt}")
+
+
+def fetch_assignments(ical_url: str) -> list[dict]:
+    response = requests.get(ical_url, timeout=30)
+    response.raise_for_status()
+
+    cal = Calendar.from_ical(response.content)
+    assignments = []
+
+    for component in cal.walk():
+        if component.name != "VEVENT":
+            continue
+
+        title = str(component.get("summary", "Untitled Task")).strip()
+        if title.lower() == "course ends":
+            continue
+
+        # Use DTSTART (actual due time) instead of DTEND (+1 hour calendar block)
+        dt_prop = component.get("dtstart") or component.get("due")
+        if not dt_prop:
+            continue
+
+        due_pht = parse_due_datetime(dt_prop)
+        due_iso = due_pht.isoformat()
+        uid = str(component.get("uid", f"{title}-{due_iso}")).strip()
+        course = extract_course(component)
+        description = str(component.get("description", "")).strip()
+
+        assignments.append(
+            {
+                "id": uid,
+                "uid": uid,
                 "title": title,
-                "due": due_label,
-                "due_iso": due_iso
-            })
-    events.sort(key=lambda x: x["due_iso"] or "9999-12-31")
-    return events
-
-def send_push(sub_info, title, body):
-    try:
-        webpush(
-            subscription_info=sub_info,
-            data=json.dumps({"title": title, "body": body, "url": "https://elms.sti.edu"}),
-            vapid_private_key=VAPID_PRIVATE_KEY,
-            vapid_claims={"sub": "mailto:student@sti.edu.ph"}
+                "summary": title,
+                "course": course,
+                "description": description,
+                "dueDate": due_iso,
+                "due_date": due_iso,
+                "completed": False,
+            }
         )
-        print(f"Sent: {title} -> {body}")
-    except WebPushException as err:
-        print(f"Push error: {err}")
 
-def main():
-    if not ICAL_URL:
-        raise RuntimeError("Missing ICAL_URL secret.")
+    assignments.sort(key=lambda item: item["dueDate"])
+    return assignments
 
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        old_data = json.load(f)
 
-    old_uids = {item["uid"] for item in old_data.get("assignments", [])}
-    notified = old_data.get("notified", {})
-    events = fetch_events(ICAL_URL)
-    now = datetime.now(PHT)
+def send_due_notifications(assignments: list[dict]) -> None:
+    vapid_private_key = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+    push_sub_raw = os.environ.get("PUSH_SUBSCRIPTION", "").strip()
 
-    if VAPID_PRIVATE_KEY and PUSH_SUBSCRIPTION:
-        sub_info = json.loads(PUSH_SUBSCRIPTION)
-        for item in events:
-            uid = item["uid"]
-            # 1. Newly posted assignment
-            if old_uids and uid not in old_uids and not notified.get(f"{uid}_new"):
-                send_push(sub_info, f"New {item['course']} Task", f"{item['title']} • Due {item['due']}")
-                notified[f"{uid}_new"] = True
+    if not vapid_private_key or not push_sub_raw:
+        return
 
-            # 2. Deadline reminders (24h and 2h windows)
-            if item["due_iso"]:
-                hrs_left = (datetime.fromisoformat(item["due_iso"]) - now).total_seconds() / 3600
-                if 0 < hrs_left <= 24 and not notified.get(f"{uid}_24h"):
-                    send_push(sub_info, f"Due Tomorrow: {item['course']}", f"{item['title']} ({item['due']})")
-                    notified[f"{uid}_24h"] = True
-                if 0 < hrs_left <= 2 and not notified.get(f"{uid}_2h"):
-                    send_push(sub_info, f"Due in 2 Hours: {item['course']}", f"{item['title']} ({item['due']})")
-                    notified[f"{uid}_2h"] = True
+    try:
+        subscription_info = json.loads(push_sub_raw)
+    except json.JSONDecodeError:
+        print("PUSH_SUBSCRIPTION is not valid JSON; skipping push notifications.")
+        return
 
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump({
-            "updated_at": now.strftime("%b %d, %I:%M %p"),
-            "assignments": events,
-            "notified": notified
-        }, f, indent=2)
+    now_pht = datetime.now(PHT)
+
+    for task in assignments:
+        due_dt = datetime.fromisoformat(task["dueDate"])
+        minutes_left = (due_dt - now_pht).total_seconds() / 60
+
+        # Notify when a deadline is ~24 hours away or ~1 hour away (within a 35-min cron window)
+        should_notify = (1405 <= minutes_left <= 1440) or (25 <= minutes_left <= 60)
+        if not should_notify:
+            continue
+
+        time_label = due_dt.strftime("%b %d, %I:%M %p")
+        payload = json.dumps(
+            {
+                "title": f"STI Deadline: {task['title']}",
+                "body": f"{task['course']} — Due {time_label}",
+                "url": "./",
+            }
+        )
+
+        try:
+            webpush(
+                subscription_info=subscription_info,
+                data=payload,
+                vapid_private_key=vapid_private_key,
+                vapid_claims={"sub": "mailto:sti-notifier@example.com"},
+            )
+            print(f"Sent push notification for: {task['title']}")
+        except WebPushException as exc:
+            print(f"Push notification failed for {task['title']}: {exc}")
+
+
+def main() -> None:
+    ical_url = os.environ.get("ICAL_URL", "").strip()
+    if not ical_url:
+        raise RuntimeError("Missing ICAL_URL environment variable.")
+
+    assignments = fetch_assignments(ical_url)
+
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(assignments, f, indent=2, ensure_ascii=False)
+
+    print(f"Saved {len(assignments)} assignments to {OUTPUT_PATH}.")
+    send_due_notifications(assignments)
+
 
 if __name__ == "__main__":
     main()
