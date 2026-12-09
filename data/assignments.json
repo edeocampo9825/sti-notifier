@@ -1,601 +1,937 @@
-{
-  "updated_at": "Dec 10, 01:55 AM",
-  "assignments": [
-    {
-      "uid": "ClassStartEvent-5684310",
-      "course": "STI eLMS",
-      "title": "Course starts: Euthenics 1 - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5684468",
-      "course": "STI eLMS",
-      "title": "Course starts: Art Appreciation - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5684576",
-      "course": "STI eLMS",
-      "title": "Course starts: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5689608",
-      "course": "STI eLMS",
-      "title": "Course starts: P.E./PATHFIT 3: Individual-Dual Sports - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5690608",
-      "course": "STI eLMS",
-      "title": "Course starts: Foreign Language 1 - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5692912",
-      "course": "STI eLMS",
-      "title": "Course starts: Computer Productivity Tools - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5692915",
-      "course": "STI eLMS",
-      "title": "Course starts: Micro Perspective of Tourism and Hospitality - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassStartEvent-5693062",
-      "course": "STI eLMS",
-      "title": "Course starts: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
-      "due": "Aug 03, 2026",
-      "due_iso": "2026-08-03T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58663196",
-      "course": "STI eLMS",
-      "title": "Assignment due: 01 Laboratory Exercise 1",
-      "due": "Aug 17, 02:00 PM",
-      "due_iso": "2026-08-17T14:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58663198",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 Quiz 1",
-      "due": "Aug 17, 02:00 PM",
-      "due_iso": "2026-08-17T14:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58663199",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 Laboratory Exercise 1",
-      "due": "Aug 17, 02:00 PM",
-      "due_iso": "2026-08-17T14:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659844",
-      "course": "STI eLMS",
-      "title": "Assignment due: 01 eLMS Assessment Task",
-      "due": "Aug 19, 11:00 PM",
-      "due_iso": "2026-08-19T23:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659848",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 eLMS Assessment Task 1",
-      "due": "Aug 20, 12:00 PM",
-      "due_iso": "2026-08-20T12:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555662",
-      "course": "STI eLMS",
-      "title": "Assignment due: 01 Quiz 1",
-      "due": "Aug 21, 2026",
-      "due_iso": "2026-08-21T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555665",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 Activity 1",
-      "due": "Aug 22, 2026",
-      "due_iso": "2026-08-22T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659847",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 Performance Task 1",
-      "due": "Aug 26, 12:00 AM",
-      "due_iso": "2026-08-26T00:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555663",
-      "course": "STI eLMS",
-      "title": "Assignment due: 01 eLMS Assessment Task",
-      "due": "Aug 26, 01:00 AM",
-      "due_iso": "2026-08-26T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659737",
-      "course": "STI eLMS",
-      "title": "Assignment due: 01 eLMS Activity 1",
-      "due": "Aug 27, 08:00 PM",
-      "due_iso": "2026-08-27T20:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659738",
-      "course": "STI eLMS",
-      "title": "Assignment due: 01 Laboratory Exercise 1 - ARG",
-      "due": "Aug 28, 08:00 PM",
-      "due_iso": "2026-08-28T20:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659739",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 eLMS Activity 1 - ARG",
-      "due": "Aug 28, 08:00 PM",
-      "due_iso": "2026-08-28T20:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659740",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 eLMS Quiz 1",
-      "due": "Aug 28, 08:00 PM",
-      "due_iso": "2026-08-28T20:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659742",
-      "course": "STI eLMS",
-      "title": "Assignment due: 03 eLMS Activity 1 - ARG",
-      "due": "Aug 28, 08:00 PM",
-      "due_iso": "2026-08-28T20:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659851",
-      "course": "STI eLMS",
-      "title": "Assignment due: 03 eLMS Assessment Task",
-      "due": "Sep 01, 01:00 PM",
-      "due_iso": "2026-09-01T13:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659846",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 Quiz 1",
-      "due": "Sep 02, 11:27 AM",
-      "due_iso": "2026-09-02T11:27:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659741",
-      "course": "STI eLMS",
-      "title": "Assignment due: 02 Laboratory Exercise 1 - ARG",
-      "due": "Sep 03, 01:00 AM",
-      "due_iso": "2026-09-03T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659743",
-      "course": "STI eLMS",
-      "title": "Assignment due: 03 Laboratory Exercise 1 - ARG",
-      "due": "Sep 03, 01:00 AM",
-      "due_iso": "2026-09-03T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659745",
-      "course": "STI eLMS",
-      "title": "Assignment due: Prelim Practical Exam",
-      "due": "Sep 04, 01:00 AM",
-      "due_iso": "2026-09-04T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59714710",
-      "course": "STI eLMS",
-      "title": "Assignment due: STI MISSION AND VISION",
-      "due": "Sep 06, 2026",
-      "due_iso": "2026-09-06T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59714711",
-      "course": "STI eLMS",
-      "title": "Assignment due: STI HYMN",
-      "due": "Sep 06, 2026",
-      "due_iso": "2026-09-06T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59665806",
-      "course": "STI eLMS",
-      "title": "Assignment due: PRELIM LONG QUIZ",
-      "due": "Sep 07, 05:00 PM",
-      "due_iso": "2026-09-07T17:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59714715",
-      "course": "STI eLMS",
-      "title": "Assignment due: VLOG \u201cA DAY IN MY LIFE\u201d",
-      "due": "Sep 11, 2026",
-      "due_iso": "2026-09-11T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59479014",
-      "course": "STI eLMS",
-      "title": "Assignment due: Activity: 2 Assumption and function of visual art",
-      "due": "Sep 17, 11:00 PM",
-      "due_iso": "2026-09-17T23:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59479072",
-      "course": "STI eLMS",
-      "title": "Assignment due: Activity 3 Philosophy review",
-      "due": "Sep 17, 11:00 PM",
-      "due_iso": "2026-09-17T23:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659747",
-      "course": "STI eLMS",
-      "title": "Assignment due: 05 Laboratory Exercise 1 - ARG",
-      "due": "Sep 24, 01:00 AM",
-      "due_iso": "2026-09-24T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659856",
-      "course": "STI eLMS",
-      "title": "Assignment due: 05 Written Task 1",
-      "due": "Sep 26, 01:00 AM",
-      "due_iso": "2026-09-26T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659858",
-      "course": "STI eLMS",
-      "title": "Assignment due: 05 eLMS Assessment Task 1",
-      "due": "Sep 28, 02:00 PM",
-      "due_iso": "2026-09-28T14:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659857",
-      "course": "STI eLMS",
-      "title": "Assignment due: 05 Group Activity 1",
-      "due": "Sep 30, 01:00 AM",
-      "due_iso": "2026-09-30T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555670",
-      "course": "STI eLMS",
-      "title": "Assignment due: 03 Quiz 1",
-      "due": "Sep 30, 2026",
-      "due_iso": "2026-09-30T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555676",
-      "course": "STI eLMS",
-      "title": "Assignment due: 05 Performance Task 1 - ARG",
-      "due": "Sep 30, 2026",
-      "due_iso": "2026-09-30T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659753",
-      "course": "STI eLMS",
-      "title": "Assignment due: 08 Task Performance 1 - ARG",
-      "due": "Oct 01, 05:00 PM",
-      "due_iso": "2026-10-01T17:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659746",
-      "course": "STI eLMS",
-      "title": "Assignment due: 05 eLMS Activity 1 - ARG",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659748",
-      "course": "STI eLMS",
-      "title": "Assignment due: 06 eLMS Quiz 1 - ARG",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659749",
-      "course": "STI eLMS",
-      "title": "Assignment due: 06 Laboratory Exercise 1 - ARG",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659750",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 eLMS Activity 1 - ARG",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659751",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 Laboratory Exercise 1 - ARG",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659752",
-      "course": "STI eLMS",
-      "title": "Assignment due: 08 eLMS Quiz 1 - ARG",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60001202",
-      "course": "STI eLMS",
-      "title": "Assignment due: 08 Long Quiz",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659854",
-      "course": "STI eLMS",
-      "title": "Assignment due: 04 eLMS Assessment Task 1",
-      "due": "Oct 05, 01:00 AM",
-      "due_iso": "2026-10-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60013337",
-      "course": "STI eLMS",
-      "title": "Assignment due: Activity Module 4: Mask",
-      "due": "Oct 05, 02:58 PM",
-      "due_iso": "2026-10-05T14:58:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659862",
-      "course": "STI eLMS",
-      "title": "Assignment due: 06 eLMS Assessment Task 1",
-      "due": "Oct 06, 01:00 AM",
-      "due_iso": "2026-10-06T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659853",
-      "course": "STI eLMS",
-      "title": "Assignment due: 04 Performance Task 1",
-      "due": "Oct 06, 02:00 PM",
-      "due_iso": "2026-10-06T14:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659860",
-      "course": "STI eLMS",
-      "title": "Assignment due: 06 Activity 1",
-      "due": "Oct 07, 01:00 AM",
-      "due_iso": "2026-10-07T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-59867299",
-      "course": "STI eLMS",
-      "title": "Assignment due: Activity: Honesty is the best policy",
-      "due": "Oct 10, 2026",
-      "due_iso": "2026-10-10T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60055052",
-      "course": "STI eLMS",
-      "title": "Assignment due: Quiz Module 3 and 4",
-      "due": "Oct 10, 2026",
-      "due_iso": "2026-10-10T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60250763",
-      "course": "STI eLMS",
-      "title": "Assignment due: 09 Laboratory Exercise 00",
-      "due": "Oct 29, 05:15 PM",
-      "due_iso": "2026-10-29T17:15:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60209779",
-      "course": "STI eLMS",
-      "title": "Assignment due: 09 Homework - Word Exercise 01",
-      "due": "Oct 30, 01:00 AM",
-      "due_iso": "2026-10-30T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659866",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 eLMS Assessment Task 1",
-      "due": "Oct 30, 01:00 AM",
-      "due_iso": "2026-10-30T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659864",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 Quiz 1",
-      "due": "Nov 03, 08:30 PM",
-      "due_iso": "2026-11-03T20:30:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60251801",
-      "course": "STI eLMS",
-      "title": "Assignment due: 09 Homework - Word Exercise 02",
-      "due": "Nov 05, 01:00 AM",
-      "due_iso": "2026-11-05T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60168708",
-      "course": "STI eLMS",
-      "title": "Assignment due: (ACTIVITY) PHASE 1 - EXPLORE: EXPERIENCING HEALTHY COPING IN REAL LIFE",
-      "due": "Nov 05, 2026",
-      "due_iso": "2026-11-05T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60288730",
-      "course": "STI eLMS",
-      "title": "Assignment due: 10 Homework - Excel Exercise 00",
-      "due": "Nov 06, 2026",
-      "due_iso": "2026-11-06T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60168726",
-      "course": "STI eLMS",
-      "title": "Assignment due: (QUIZ) PHASE 2 - INTERVIEW: LEARNING FROM OTHERS\u2019 COPING EXPERIENCES",
-      "due": "Nov 08, 2026",
-      "due_iso": "2026-11-08T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659755",
-      "course": "STI eLMS",
-      "title": "Assignment due: 09 Lab Activity 1 - ARG",
-      "due": "Nov 12, 01:00 AM",
-      "due_iso": "2026-11-12T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659756",
-      "course": "STI eLMS",
-      "title": "Assignment due: 09 eLMS Activity 1 - ARG",
-      "due": "Nov 12, 01:00 AM",
-      "due_iso": "2026-11-12T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659758",
-      "course": "STI eLMS",
-      "title": "Assignment due: 10 Performance Task 1 - ARG",
-      "due": "Nov 12, 01:00 AM",
-      "due_iso": "2026-11-12T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555680",
-      "course": "STI eLMS",
-      "title": "Assignment due: 06 eLMS Assessment Task",
-      "due": "Nov 14, 2026",
-      "due_iso": "2026-11-14T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555682",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 Quiz 1",
-      "due": "Nov 14, 2026",
-      "due_iso": "2026-11-14T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555683",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 Performance Task 1",
-      "due": "Nov 15, 12:58 AM",
-      "due_iso": "2026-11-15T00:58:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60168739",
-      "course": "STI eLMS",
-      "title": "Assignment due: (PRE-FINAL FINAL TASK) PHASE 3 - INTEGRATE: DIGITAL REFLECTIVE PORTFOLIO ON HEALTHY COPING AND RE...",
-      "due": "Nov 15, 2026",
-      "due_iso": "2026-11-15T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659865",
-      "course": "STI eLMS",
-      "title": "Assignment due: 07 Performance Task 1",
-      "due": "Nov 17, 2026",
-      "due_iso": "2026-11-17T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60326591",
-      "course": "STI eLMS",
-      "title": "Assignment due: Quiz Pre-Finals Art App part 1",
-      "due": "Nov 21, 2026",
-      "due_iso": "2026-11-21T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60326592",
-      "course": "STI eLMS",
-      "title": "Assignment due: Quiz Pre-Finals Art App part 2",
-      "due": "Nov 24, 2026",
-      "due_iso": "2026-11-24T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555689",
-      "course": "STI eLMS",
-      "title": "Assignment due: 08 eLMS Assessment Task - ARG",
-      "due": "Dec 05, 2026",
-      "due_iso": "2026-12-05T23:59:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58555688",
-      "course": "STI eLMS",
-      "title": "Assignment due: 08 Final Requirements 1",
-      "due": "Dec 07, 06:00 PM",
-      "due_iso": "2026-12-07T18:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659869",
-      "course": "STI eLMS",
-      "title": "Assignment due: 09 eLMS Assessment Task 1",
-      "due": "Dec 09, 01:00 AM",
-      "due_iso": "2026-12-09T01:00:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-60469957",
-      "course": "STI eLMS",
-      "title": "Assignment due: 12 Homework Assignment",
-      "due": "Dec 10, 03:30 PM",
-      "due_iso": "2026-12-10T15:30:00+08:00"
-    },
-    {
-      "uid": "AssignmentEvent-58659763",
-      "course": "STI eLMS",
-      "title": "Assignment due: 12 Performance Task 1 - ARG",
-      "due": "Dec 11, 01:00 AM",
-      "due_iso": "2026-12-11T01:00:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5684310",
-      "course": "STI eLMS",
-      "title": "Course ends: Euthenics 1 - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5684468",
-      "course": "STI eLMS",
-      "title": "Course ends: Art Appreciation - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5684576",
-      "course": "STI eLMS",
-      "title": "Course ends: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5689608",
-      "course": "STI eLMS",
-      "title": "Course ends: P.E./PATHFIT 3: Individual-Dual Sports - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5690608",
-      "course": "STI eLMS",
-      "title": "Course ends: Foreign Language 1 - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5692912",
-      "course": "STI eLMS",
-      "title": "Course ends: Computer Productivity Tools - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5692915",
-      "course": "STI eLMS",
-      "title": "Course ends: Micro Perspective of Tourism and Hospitality - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5693062",
-      "course": "STI eLMS",
-      "title": "Course ends: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    }
-  ],
-  "notified": {}
-}
+[
+  {
+    "id": "ClassStartEvent-5684310",
+    "uid": "ClassStartEvent-5684310",
+    "title": "Course starts: Euthenics 1 - SY2627-1T",
+    "summary": "Course starts: Euthenics 1 - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5684468",
+    "uid": "ClassStartEvent-5684468",
+    "title": "Course starts: Art Appreciation - SY2627-1T",
+    "summary": "Course starts: Art Appreciation - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5684576",
+    "uid": "ClassStartEvent-5684576",
+    "title": "Course starts: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
+    "summary": "Course starts: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5689608",
+    "uid": "ClassStartEvent-5689608",
+    "title": "Course starts: P.E./PATHFIT 3: Individual-Dual Sports - SY2627-1T",
+    "summary": "Course starts: P.E./PATHFIT 3: Individual-Dual Sports - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5690608",
+    "uid": "ClassStartEvent-5690608",
+    "title": "Course starts: Foreign Language 1 - SY2627-1T",
+    "summary": "Course starts: Foreign Language 1 - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5692912",
+    "uid": "ClassStartEvent-5692912",
+    "title": "Course starts: Computer Productivity Tools - SY2627-1T",
+    "summary": "Course starts: Computer Productivity Tools - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5692915",
+    "uid": "ClassStartEvent-5692915",
+    "title": "Course starts: Micro Perspective of Tourism and Hospitality - SY2627-1T",
+    "summary": "Course starts: Micro Perspective of Tourism and Hospitality - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassStartEvent-5693062",
+    "uid": "ClassStartEvent-5693062",
+    "title": "Course starts: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
+    "summary": "Course starts: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-03T23:59:00+08:00",
+    "due_date": "2026-08-03T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58663196",
+    "uid": "AssignmentEvent-58663196",
+    "title": "Assignment due: 01 Laboratory Exercise 1",
+    "summary": "Assignment due: 01 Laboratory Exercise 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-17T13:00:00+08:00",
+    "due_date": "2026-08-17T13:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58663198",
+    "uid": "AssignmentEvent-58663198",
+    "title": "Assignment due: 02 Quiz 1",
+    "summary": "Assignment due: 02 Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-17T13:00:00+08:00",
+    "due_date": "2026-08-17T13:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58663199",
+    "uid": "AssignmentEvent-58663199",
+    "title": "Assignment due: 02 Laboratory Exercise 1",
+    "summary": "Assignment due: 02 Laboratory Exercise 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-17T13:00:00+08:00",
+    "due_date": "2026-08-17T13:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659844",
+    "uid": "AssignmentEvent-58659844",
+    "title": "Assignment due: 01 eLMS Assessment Task",
+    "summary": "Assignment due: 01 eLMS Assessment Task",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-19T22:00:00+08:00",
+    "due_date": "2026-08-19T22:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659848",
+    "uid": "AssignmentEvent-58659848",
+    "title": "Assignment due: 02 eLMS Assessment Task 1",
+    "summary": "Assignment due: 02 eLMS Assessment Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-20T11:00:00+08:00",
+    "due_date": "2026-08-20T11:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555662",
+    "uid": "AssignmentEvent-58555662",
+    "title": "Assignment due: 01 Quiz 1",
+    "summary": "Assignment due: 01 Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-21T23:59:00+08:00",
+    "due_date": "2026-08-21T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555665",
+    "uid": "AssignmentEvent-58555665",
+    "title": "Assignment due: 02 Activity 1",
+    "summary": "Assignment due: 02 Activity 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-22T23:59:00+08:00",
+    "due_date": "2026-08-22T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659847",
+    "uid": "AssignmentEvent-58659847",
+    "title": "Assignment due: 02 Performance Task 1",
+    "summary": "Assignment due: 02 Performance Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-25T23:00:00+08:00",
+    "due_date": "2026-08-25T23:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555663",
+    "uid": "AssignmentEvent-58555663",
+    "title": "Assignment due: 01 eLMS Assessment Task",
+    "summary": "Assignment due: 01 eLMS Assessment Task",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-26T00:00:00+08:00",
+    "due_date": "2026-08-26T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659737",
+    "uid": "AssignmentEvent-58659737",
+    "title": "Assignment due: 01 eLMS Activity 1",
+    "summary": "Assignment due: 01 eLMS Activity 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-27T19:00:00+08:00",
+    "due_date": "2026-08-27T19:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659738",
+    "uid": "AssignmentEvent-58659738",
+    "title": "Assignment due: 01 Laboratory Exercise 1 - ARG",
+    "summary": "Assignment due: 01 Laboratory Exercise 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-28T19:00:00+08:00",
+    "due_date": "2026-08-28T19:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659739",
+    "uid": "AssignmentEvent-58659739",
+    "title": "Assignment due: 02 eLMS Activity 1 - ARG",
+    "summary": "Assignment due: 02 eLMS Activity 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-28T19:00:00+08:00",
+    "due_date": "2026-08-28T19:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659740",
+    "uid": "AssignmentEvent-58659740",
+    "title": "Assignment due: 02 eLMS Quiz 1",
+    "summary": "Assignment due: 02 eLMS Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-28T19:00:00+08:00",
+    "due_date": "2026-08-28T19:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659742",
+    "uid": "AssignmentEvent-58659742",
+    "title": "Assignment due: 03 eLMS Activity 1 - ARG",
+    "summary": "Assignment due: 03 eLMS Activity 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-08-28T19:00:00+08:00",
+    "due_date": "2026-08-28T19:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659851",
+    "uid": "AssignmentEvent-58659851",
+    "title": "Assignment due: 03 eLMS Assessment Task",
+    "summary": "Assignment due: 03 eLMS Assessment Task",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-01T12:00:00+08:00",
+    "due_date": "2026-09-01T12:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659846",
+    "uid": "AssignmentEvent-58659846",
+    "title": "Assignment due: 02 Quiz 1",
+    "summary": "Assignment due: 02 Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-02T10:27:00+08:00",
+    "due_date": "2026-09-02T10:27:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659741",
+    "uid": "AssignmentEvent-58659741",
+    "title": "Assignment due: 02 Laboratory Exercise 1 - ARG",
+    "summary": "Assignment due: 02 Laboratory Exercise 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-03T00:00:00+08:00",
+    "due_date": "2026-09-03T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659743",
+    "uid": "AssignmentEvent-58659743",
+    "title": "Assignment due: 03 Laboratory Exercise 1 - ARG",
+    "summary": "Assignment due: 03 Laboratory Exercise 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-03T00:00:00+08:00",
+    "due_date": "2026-09-03T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659745",
+    "uid": "AssignmentEvent-58659745",
+    "title": "Assignment due: Prelim Practical Exam",
+    "summary": "Assignment due: Prelim Practical Exam",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-04T00:00:00+08:00",
+    "due_date": "2026-09-04T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59714710",
+    "uid": "AssignmentEvent-59714710",
+    "title": "Assignment due: STI MISSION AND VISION",
+    "summary": "Assignment due: STI MISSION AND VISION",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-06T23:59:00+08:00",
+    "due_date": "2026-09-06T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59714711",
+    "uid": "AssignmentEvent-59714711",
+    "title": "Assignment due: STI HYMN",
+    "summary": "Assignment due: STI HYMN",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-06T23:59:00+08:00",
+    "due_date": "2026-09-06T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59665806",
+    "uid": "AssignmentEvent-59665806",
+    "title": "Assignment due: PRELIM LONG QUIZ",
+    "summary": "Assignment due: PRELIM LONG QUIZ",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-07T16:00:00+08:00",
+    "due_date": "2026-09-07T16:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59714715",
+    "uid": "AssignmentEvent-59714715",
+    "title": "Assignment due: VLOG “A DAY IN MY LIFE”",
+    "summary": "Assignment due: VLOG “A DAY IN MY LIFE”",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-11T23:59:00+08:00",
+    "due_date": "2026-09-11T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59479014",
+    "uid": "AssignmentEvent-59479014",
+    "title": "Assignment due: Activity: 2 Assumption and function of visual art",
+    "summary": "Assignment due: Activity: 2 Assumption and function of visual art",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-17T22:00:00+08:00",
+    "due_date": "2026-09-17T22:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59479072",
+    "uid": "AssignmentEvent-59479072",
+    "title": "Assignment due: Activity 3 Philosophy review",
+    "summary": "Assignment due: Activity 3 Philosophy review",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-17T22:00:00+08:00",
+    "due_date": "2026-09-17T22:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659747",
+    "uid": "AssignmentEvent-58659747",
+    "title": "Assignment due: 05 Laboratory Exercise 1 - ARG",
+    "summary": "Assignment due: 05 Laboratory Exercise 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-24T00:00:00+08:00",
+    "due_date": "2026-09-24T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659856",
+    "uid": "AssignmentEvent-58659856",
+    "title": "Assignment due: 05 Written Task 1",
+    "summary": "Assignment due: 05 Written Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-26T00:00:00+08:00",
+    "due_date": "2026-09-26T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659858",
+    "uid": "AssignmentEvent-58659858",
+    "title": "Assignment due: 05 eLMS Assessment Task 1",
+    "summary": "Assignment due: 05 eLMS Assessment Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-28T13:00:00+08:00",
+    "due_date": "2026-09-28T13:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659857",
+    "uid": "AssignmentEvent-58659857",
+    "title": "Assignment due: 05 Group Activity 1",
+    "summary": "Assignment due: 05 Group Activity 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-30T00:00:00+08:00",
+    "due_date": "2026-09-30T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555670",
+    "uid": "AssignmentEvent-58555670",
+    "title": "Assignment due: 03 Quiz 1",
+    "summary": "Assignment due: 03 Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-30T23:59:00+08:00",
+    "due_date": "2026-09-30T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555676",
+    "uid": "AssignmentEvent-58555676",
+    "title": "Assignment due: 05 Performance Task 1 - ARG",
+    "summary": "Assignment due: 05 Performance Task 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-09-30T23:59:00+08:00",
+    "due_date": "2026-09-30T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659753",
+    "uid": "AssignmentEvent-58659753",
+    "title": "Assignment due: 08 Task Performance 1 - ARG",
+    "summary": "Assignment due: 08 Task Performance 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-01T16:00:00+08:00",
+    "due_date": "2026-10-01T16:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659746",
+    "uid": "AssignmentEvent-58659746",
+    "title": "Assignment due: 05 eLMS Activity 1 - ARG",
+    "summary": "Assignment due: 05 eLMS Activity 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659748",
+    "uid": "AssignmentEvent-58659748",
+    "title": "Assignment due: 06 eLMS Quiz 1 - ARG",
+    "summary": "Assignment due: 06 eLMS Quiz 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659749",
+    "uid": "AssignmentEvent-58659749",
+    "title": "Assignment due: 06 Laboratory Exercise 1 - ARG",
+    "summary": "Assignment due: 06 Laboratory Exercise 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659750",
+    "uid": "AssignmentEvent-58659750",
+    "title": "Assignment due: 07 eLMS Activity 1 - ARG",
+    "summary": "Assignment due: 07 eLMS Activity 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659751",
+    "uid": "AssignmentEvent-58659751",
+    "title": "Assignment due: 07 Laboratory Exercise 1 - ARG",
+    "summary": "Assignment due: 07 Laboratory Exercise 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659752",
+    "uid": "AssignmentEvent-58659752",
+    "title": "Assignment due: 08 eLMS Quiz 1 - ARG",
+    "summary": "Assignment due: 08 eLMS Quiz 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60001202",
+    "uid": "AssignmentEvent-60001202",
+    "title": "Assignment due: 08 Long Quiz",
+    "summary": "Assignment due: 08 Long Quiz",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659854",
+    "uid": "AssignmentEvent-58659854",
+    "title": "Assignment due: 04 eLMS Assessment Task 1",
+    "summary": "Assignment due: 04 eLMS Assessment Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T00:00:00+08:00",
+    "due_date": "2026-10-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60013337",
+    "uid": "AssignmentEvent-60013337",
+    "title": "Assignment due: Activity Module 4: Mask",
+    "summary": "Assignment due: Activity Module 4: Mask",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-05T13:58:00+08:00",
+    "due_date": "2026-10-05T13:58:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659862",
+    "uid": "AssignmentEvent-58659862",
+    "title": "Assignment due: 06 eLMS Assessment Task 1",
+    "summary": "Assignment due: 06 eLMS Assessment Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-06T00:00:00+08:00",
+    "due_date": "2026-10-06T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659853",
+    "uid": "AssignmentEvent-58659853",
+    "title": "Assignment due: 04 Performance Task 1",
+    "summary": "Assignment due: 04 Performance Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-06T13:00:00+08:00",
+    "due_date": "2026-10-06T13:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659860",
+    "uid": "AssignmentEvent-58659860",
+    "title": "Assignment due: 06 Activity 1",
+    "summary": "Assignment due: 06 Activity 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-07T00:00:00+08:00",
+    "due_date": "2026-10-07T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-59867299",
+    "uid": "AssignmentEvent-59867299",
+    "title": "Assignment due: Activity: Honesty is the best policy",
+    "summary": "Assignment due: Activity: Honesty is the best policy",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-10T23:59:00+08:00",
+    "due_date": "2026-10-10T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60055052",
+    "uid": "AssignmentEvent-60055052",
+    "title": "Assignment due: Quiz Module 3 and 4",
+    "summary": "Assignment due: Quiz Module 3 and 4",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-10T23:59:00+08:00",
+    "due_date": "2026-10-10T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60250763",
+    "uid": "AssignmentEvent-60250763",
+    "title": "Assignment due: 09 Laboratory Exercise 00",
+    "summary": "Assignment due: 09 Laboratory Exercise 00",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-29T16:15:00+08:00",
+    "due_date": "2026-10-29T16:15:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60209779",
+    "uid": "AssignmentEvent-60209779",
+    "title": "Assignment due: 09 Homework - Word Exercise 01",
+    "summary": "Assignment due: 09 Homework - Word Exercise 01",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-30T00:00:00+08:00",
+    "due_date": "2026-10-30T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659866",
+    "uid": "AssignmentEvent-58659866",
+    "title": "Assignment due: 07 eLMS Assessment Task 1",
+    "summary": "Assignment due: 07 eLMS Assessment Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-10-30T00:00:00+08:00",
+    "due_date": "2026-10-30T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659864",
+    "uid": "AssignmentEvent-58659864",
+    "title": "Assignment due: 07 Quiz 1",
+    "summary": "Assignment due: 07 Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-03T19:30:00+08:00",
+    "due_date": "2026-11-03T19:30:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60251801",
+    "uid": "AssignmentEvent-60251801",
+    "title": "Assignment due: 09 Homework - Word Exercise 02",
+    "summary": "Assignment due: 09 Homework - Word Exercise 02",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-05T00:00:00+08:00",
+    "due_date": "2026-11-05T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60168708",
+    "uid": "AssignmentEvent-60168708",
+    "title": "Assignment due: (ACTIVITY) PHASE 1 - EXPLORE: EXPERIENCING HEALTHY COPING IN REAL LIFE",
+    "summary": "Assignment due: (ACTIVITY) PHASE 1 - EXPLORE: EXPERIENCING HEALTHY COPING IN REAL LIFE",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-05T23:59:00+08:00",
+    "due_date": "2026-11-05T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60288730",
+    "uid": "AssignmentEvent-60288730",
+    "title": "Assignment due: 10 Homework - Excel Exercise 00",
+    "summary": "Assignment due: 10 Homework - Excel Exercise 00",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-06T23:59:00+08:00",
+    "due_date": "2026-11-06T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60168726",
+    "uid": "AssignmentEvent-60168726",
+    "title": "Assignment due: (QUIZ) PHASE 2 - INTERVIEW: LEARNING FROM OTHERS’ COPING EXPERIENCES",
+    "summary": "Assignment due: (QUIZ) PHASE 2 - INTERVIEW: LEARNING FROM OTHERS’ COPING EXPERIENCES",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-08T23:59:00+08:00",
+    "due_date": "2026-11-08T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659755",
+    "uid": "AssignmentEvent-58659755",
+    "title": "Assignment due: 09 Lab Activity 1 - ARG",
+    "summary": "Assignment due: 09 Lab Activity 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-12T00:00:00+08:00",
+    "due_date": "2026-11-12T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659756",
+    "uid": "AssignmentEvent-58659756",
+    "title": "Assignment due: 09 eLMS Activity 1 - ARG",
+    "summary": "Assignment due: 09 eLMS Activity 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-12T00:00:00+08:00",
+    "due_date": "2026-11-12T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659758",
+    "uid": "AssignmentEvent-58659758",
+    "title": "Assignment due: 10 Performance Task 1 - ARG",
+    "summary": "Assignment due: 10 Performance Task 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-12T00:00:00+08:00",
+    "due_date": "2026-11-12T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555683",
+    "uid": "AssignmentEvent-58555683",
+    "title": "Assignment due: 07 Performance Task 1",
+    "summary": "Assignment due: 07 Performance Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-14T23:58:00+08:00",
+    "due_date": "2026-11-14T23:58:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555680",
+    "uid": "AssignmentEvent-58555680",
+    "title": "Assignment due: 06 eLMS Assessment Task",
+    "summary": "Assignment due: 06 eLMS Assessment Task",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-14T23:59:00+08:00",
+    "due_date": "2026-11-14T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555682",
+    "uid": "AssignmentEvent-58555682",
+    "title": "Assignment due: 07 Quiz 1",
+    "summary": "Assignment due: 07 Quiz 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-14T23:59:00+08:00",
+    "due_date": "2026-11-14T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60168739",
+    "uid": "AssignmentEvent-60168739",
+    "title": "Assignment due: (PRE-FINAL FINAL TASK) PHASE 3 - INTEGRATE: DIGITAL REFLECTIVE PORTFOLIO ON HEALTHY COPING AND RE...",
+    "summary": "Assignment due: (PRE-FINAL FINAL TASK) PHASE 3 - INTEGRATE: DIGITAL REFLECTIVE PORTFOLIO ON HEALTHY COPING AND RE...",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-15T23:59:00+08:00",
+    "due_date": "2026-11-15T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659865",
+    "uid": "AssignmentEvent-58659865",
+    "title": "Assignment due: 07 Performance Task 1",
+    "summary": "Assignment due: 07 Performance Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-17T23:59:00+08:00",
+    "due_date": "2026-11-17T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60326591",
+    "uid": "AssignmentEvent-60326591",
+    "title": "Assignment due: Quiz Pre-Finals Art App part 1",
+    "summary": "Assignment due: Quiz Pre-Finals Art App part 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-21T23:59:00+08:00",
+    "due_date": "2026-11-21T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60326592",
+    "uid": "AssignmentEvent-60326592",
+    "title": "Assignment due: Quiz Pre-Finals Art App part 2",
+    "summary": "Assignment due: Quiz Pre-Finals Art App part 2",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-11-24T23:59:00+08:00",
+    "due_date": "2026-11-24T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555689",
+    "uid": "AssignmentEvent-58555689",
+    "title": "Assignment due: 08 eLMS Assessment Task - ARG",
+    "summary": "Assignment due: 08 eLMS Assessment Task - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-05T23:59:00+08:00",
+    "due_date": "2026-12-05T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58555688",
+    "uid": "AssignmentEvent-58555688",
+    "title": "Assignment due: 08 Final Requirements 1",
+    "summary": "Assignment due: 08 Final Requirements 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-07T17:00:00+08:00",
+    "due_date": "2026-12-07T17:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659869",
+    "uid": "AssignmentEvent-58659869",
+    "title": "Assignment due: 09 eLMS Assessment Task 1",
+    "summary": "Assignment due: 09 eLMS Assessment Task 1",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-09T00:00:00+08:00",
+    "due_date": "2026-12-09T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-60469957",
+    "uid": "AssignmentEvent-60469957",
+    "title": "Assignment due: 12 Homework Assignment",
+    "summary": "Assignment due: 12 Homework Assignment",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-10T14:30:00+08:00",
+    "due_date": "2026-12-10T14:30:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "AssignmentEvent-58659763",
+    "uid": "AssignmentEvent-58659763",
+    "title": "Assignment due: 12 Performance Task 1 - ARG",
+    "summary": "Assignment due: 12 Performance Task 1 - ARG",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-11T00:00:00+08:00",
+    "due_date": "2026-12-11T00:00:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5684310",
+    "uid": "ClassFinishEvent-5684310",
+    "title": "Course ends: Euthenics 1 - SY2627-1T",
+    "summary": "Course ends: Euthenics 1 - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5684468",
+    "uid": "ClassFinishEvent-5684468",
+    "title": "Course ends: Art Appreciation - SY2627-1T",
+    "summary": "Course ends: Art Appreciation - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5684576",
+    "uid": "ClassFinishEvent-5684576",
+    "title": "Course ends: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
+    "summary": "Course ends: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5689608",
+    "uid": "ClassFinishEvent-5689608",
+    "title": "Course ends: P.E./PATHFIT 3: Individual-Dual Sports - SY2627-1T",
+    "summary": "Course ends: P.E./PATHFIT 3: Individual-Dual Sports - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5690608",
+    "uid": "ClassFinishEvent-5690608",
+    "title": "Course ends: Foreign Language 1 - SY2627-1T",
+    "summary": "Course ends: Foreign Language 1 - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5692912",
+    "uid": "ClassFinishEvent-5692912",
+    "title": "Course ends: Computer Productivity Tools - SY2627-1T",
+    "summary": "Course ends: Computer Productivity Tools - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5692915",
+    "uid": "ClassFinishEvent-5692915",
+    "title": "Course ends: Micro Perspective of Tourism and Hospitality - SY2627-1T",
+    "summary": "Course ends: Micro Perspective of Tourism and Hospitality - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  },
+  {
+    "id": "ClassFinishEvent-5693062",
+    "uid": "ClassFinishEvent-5693062",
+    "title": "Course ends: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
+    "summary": "Course ends: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
+    "course": "STI eLMS",
+    "description": "",
+    "dueDate": "2026-12-12T23:59:00+08:00",
+    "due_date": "2026-12-12T23:59:00+08:00",
+    "completed": false
+  }
+]
