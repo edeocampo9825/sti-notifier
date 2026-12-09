@@ -1,0 +1,16 @@
+{
+  "name": "STI eLMS Notifier",
+  "short_name": "STI Tasks",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0057b8",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2997/2997322.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

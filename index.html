@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2997/2997322.png" />
+  <title>STI eLMS Notifier</title>
+  <style>
+    :root {
+      --blue: #0057b8;
+      --blue-dark: #003f88;
+      --gold: #ffd100;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --red: #dc2626;
+      --orange: #ea580c;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 84px); transition: background 0.2s, color 0.2s; }
+
+    /* Top Brand Bar */
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--gold)); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.85rem; }
+    .brand-title { font-weight: 800; font-size: 1rem; color: var(--blue); line-height: 1.1; }
+    body.dark .brand-title { color: var(--gold); }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .bell-btn { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; color: var(--text); }
+    .badge { position: absolute; top: -4px; right: -4px; background: var(--blue); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
+    .avatar-chip { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; }
+    .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; }
+
+    /* Page Header */
+    .page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .page-head h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .sync-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .refresh-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+
+    /* Hero Summary Card */
+    .hero { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px; border-bottom: 3px solid var(--gold); box-shadow: 0 8px 20px rgba(0, 87, 184, 0.18); }
+    .hero-grid { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .hero-stat-big { font-size: 1.15rem; font-weight: 700; }
+    .hero-stat-sub { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+    .ring { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+    .hero-banner { margin-top: 12px; background: rgba(255,255,255,0.12); padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+
+    /* Filter Pills */
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* Task Cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .course-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #fff; background: var(--orange); }
+    .course-tag.blue { background: var(--blue); }
+    .course-tag.green { background: var(--green); }
+    .course-tag.gold { background: #ca8a04; }
+    .task-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 6px; }
+    .task-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); gap: 8px; }
+    .time-chip { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.72rem; white-space: nowrap; }
+    body.dark .time-chip { background: #451a03; color: #fcd34d; }
+    .done-btn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 4px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .done-btn.checked { background: #dcfce7; border-color: var(--green); color: #166534; }
+
+    /* Calendar Grid */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; }
+    .cal-nav { background: var(--bg); border: none; color: var(--blue); font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+    .cal-day { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; position: relative; }
+    .cal-day.selected { background: var(--blue); color: #fff; }
+    .cal-day.today:not(.selected) { border: 1.5px solid var(--blue); }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); margin-top: 2px; }
+    .cal-day.selected .cal-dot { background: var(--gold); }
+
+    /* Search & Settings Controls */
+    .search-input, .text-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.88rem; margin-bottom: 10px; }
+    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); margin: 14px 0 6px; text-transform: uppercase; }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .setting-row:last-child { border-bottom: none; }
+    .primary-btn { width: 100%; background: var(--blue); color: #fff; border: none; padding: 12px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-top: 6px; }
+    .secondary-btn { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px; border-radius: 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer; margin-top: 6px; }
+    textarea.sub-box { width: 100%; height: 78px; background: #0f172a; color: #38bdf8; border-radius: 8px; padding: 8px; font-size: 0.72rem; border: 1px solid var(--border); margin-top: 8px; }
+
+    /* Bottom Tab Bar */
+    .tabbar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px); z-index: 50; }
+    .tab { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .tab.active { color: var(--blue); }
+    body.dark .tab.active { color: var(--gold); }
+    .tab-icon { font-size: 1.15rem; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Top Header -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-badge">STI</div>
+      <div>
+        <div class="brand-title">STI College</div>
+        <div class="brand-sub">eLMS NOTIFIER</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="bell-btn" onclick="switchTab('settings')" title="Notification Settings">
+        🔔<span class="badge" id="bell-count">0</span>
+      </button>
+      <div class="avatar-chip">
+        <div class="avatar" id="header-initials">ST</div>
+        <span id="header-name">Student</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: TASKS -->
+  <section id="view-tasks" class="view active">
+    <div class="page-head">
+      <div>
+        <h1>STI Tasks</h1>
+        <div class="sync-meta"><span class="dot-live"></span> <span id="sync-label">Waiting for sync...</span></div>
+      </div>
+      <button class="refresh-btn" onclick="fetchAssignments(true)">↻ Refresh</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-stat-big" id="hero-due-count">0 Assignments Due</div>
+          <div class="hero-stat-sub" id="hero-next-due">All caught up!</div>
+        </div>
+        <div class="ring" id="hero-ring">100%</div>
+        <div>
+          <div class="hero-stat-big" id="hero-done-count">0 / 0 Done</div>
+          <div class="hero-stat-sub">Completed this term</div>
+        </div>
+      </div>
+      <div class="hero-banner" id="hero-push-banner">🔔 Tap Settings to enable iOS Push Alerts</div>
+    </div>
+
+    <div class="pills" id="task-pills">
+      <button class="pill active" data-filter="upcoming">Upcoming</button>
+      <button class="pill" data-filter="soon">Due Soon (48h)</button>
+      <button class="pill" data-filter="week">This Week</button>
+      <button class="pill" data-filter="completed">Completed</button>
+    </div>
+
+    <div id="tasks-container"></div>
+
+    <div class="card">
+      <div class="task-row">
+        <div>
+          <strong style="color:var(--text)">Push Notifications</strong><br/>
+          <span id="push-status-text">Configure iOS lock-screen alerts</span>
+        </div>
+        <button class="done-btn" onclick="sendTestNotification()">Test Alert</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CALENDAR -->
+  <section id="view-calendar" class="view">
+    <div class="page-head">
+      <div>
+        <h1>Calendar</h1>
+        <div class="sync-meta"><span class="dot-live"></span> Deadline Schedule</div>
+      </div>
+      <button class="refresh-btn" onclick="fetchAssignments(true)">↻ Refresh</button>
+    </div>
+
+    <div class="card">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">◀</button>
+        <span id="cal-month-label">Month Year</span>
+        <button class="cal-nav" onclick="changeMonth(1)">▶</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <div class="section-label" id="cal-selected-label">Selected Date</div>
+    <div id="cal-day-tasks"></div>
+  </section>
+
+  <!-- TAB 3: HISTORY -->
+  <section id="view-history" class="view">
+    <div class="page-head">
+      <div>
+        <h1>Task History</h1>
+        <div class="sync-meta">Completed & past assignments</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-stat-big" id="hist-completed">0 Completed Tasks</div>
+          <div class="hero-stat-sub" id="hist-missed">0 Missed Deadlines</div>
+        </div>
+        <div class="ring" id="hist-rate">100%</div>
+      </div>
+    </div>
+
+    <input type="search" class="search-input" id="history-search" placeholder="🔍 Search past assignments..." oninput="renderAll()" />
+    <div id="history-container"></div>
+  </section>
+
+  <!-- TAB 4: SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="page-head">
+      <div>
+        <h1>Settings</h1>
+        <div class="sync-meta">Profile, Sync & Push Alerts</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Student Profile</div>
+      <input class="text-input" id="prof-name" placeholder="Full Name (e.g. Juan Dela Cruz)" oninput="saveProfile()" />
+      <input class="text-input" id="prof-course" placeholder="Campus & Program (e.g. STI Manila • 3rd Year BSIT)" style="margin-bottom:0" oninput="saveProfile()" />
+    </div>
+
+    <div class="section-label">iOS Push Notifications</div>
+    <div class="card">
+      <button class="primary-btn" id="enable-push-btn" onclick="enablePush()">Enable iOS Push Notifications</button>
+      <div id="sub-panel" class="hidden">
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 4px">Copy this JSON into GitHub Secret <b>PUSH_SUBSCRIPTION</b>:</p>
+        <textarea class="sub-box" id="sub-json" readonly></textarea>
+        <button class="secondary-btn" onclick="copySub()">Copy Subscription JSON</button>
+      </div>
+      <div class="setting-row">
+        <span>24 Hours Before Due</span>
+        <input type="checkbox" id="pref-24h" checked onchange="savePrefs()" />
+      </div>
+      <div class="setting-row">
+        <span>2 Hours Before Due</span>
+        <input type="checkbox" id="pref-2h" checked onchange="savePrefs()" />
+      </div>
+      <div class="setting-row">
+        <span>Notify on New Assignment</span>
+        <input type="checkbox" id="pref-new" checked onchange="savePrefs()" />
+      </div>
+      <button class="secondary-btn" onclick="sendTestNotification()">Send Test Notification</button>
+    </div>
+
+    <div class="section-label">App Preferences</div>
+    <div class="card">
+      <div class="setting-row">
+        <span>Dark Mode</span>
+        <input type="checkbox" id="pref-dark" onchange="toggleDark()" />
+      </div>
+      <div class="setting-row">
+        <span>Last Cloud Sync</span>
+        <span id="settings-sync-time" style="color:var(--muted);font-size:0.8rem">Never</span>
+      </div>
+      <button class="secondary-btn" style="color:var(--red)" onclick="resetLocal()">Reset Completed Checkmarks</button>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="tabbar">
+    <button class="tab active" data-tab="tasks" onclick="switchTab('tasks')"><span class="tab-icon">📋</span>Tasks</button>
+    <button class="tab" data-tab="calendar" onclick="switchTab('calendar')"><span class="tab-icon">📅</span>Calendar</button>
+    <button class="tab" data-tab="history" onclick="switchTab('history')"><span class="tab-icon">🕒</span>History</button>
+    <button class="tab" data-tab="settings" onclick="switchTab('settings')"><span class="tab-icon">⚙️</span>Settings</button>
+  </nav>
+
+  <script>
+    const VAPID_PUBLIC_KEY = 'BFb3MlkBXNw_Io1cwpaqpNjXP7p5NIHKZXs0rXOUWqKYBn8EUdIPsrMkkAzKIGcbH1r-bee_1H9aHyn6MBRrpOQ';
+
+    let state = {
+      assignments: [],
+      updatedAt: null,
+      filter: 'upcoming',
+      completedIds: JSON.parse(localStorage.getItem('sti_completed') || '[]'),
+      profile: JSON.parse(localStorage.getItem('sti_profile') || '{"name":"Student","course":"STI College"}'),
+      prefs: JSON.parse(localStorage.getItem('sti_prefs') || '{"h24":true,"h2":true,"newPost":true,"dark":false}'),
+      calDate: new Date(),
+      selectedDateStr: new Date().toISOString().slice(0, 10)
+    };
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+    }
+
+    function initSettings() {
+      document.getElementById('prof-name').value = state.profile.name;
+      document.getElementById('prof-course').value = state.profile.course;
+      document.getElementById('pref-24h').checked = state.prefs.h24;
+      document.getElementById('pref-2h').checked = state.prefs.h2;
+      document.getElementById('pref-new').checked = state.prefs.newPost;
+      document.getElementById('pref-dark').checked = state.prefs.dark;
+      document.body.classList.toggle('dark', !!state.prefs.dark);
+      updateHeaderProfile();
+      if (Notification && Notification.permission === 'granted') {
+        document.getElementById('hero-push-banner').textContent = '🔔 Push Notifications Active • Instant & Deadline Alerts';
+        document.getElementById('push-status-text').textContent = 'Active on this iPhone';
+      }
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('prof-name').value || 'Student';
+      state.profile.course = document.getElementById('prof-course').value || 'STI College';
+      localStorage.setItem('sti_profile', JSON.stringify(state.profile));
+      updateHeaderProfile();
+    }
+
+    function updateHeaderProfile() {
+      const parts = state.profile.name.trim().split(/\s+/);
+      const shortName = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
+      const initials = parts.map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'ST';
+      document.getElementById('header-name').textContent = shortName;
+      document.getElementById('header-initials').textContent = initials;
+    }
+
+    function savePrefs() {
+      state.prefs.h24 = document.getElementById('pref-24h').checked;
+      state.prefs.h2 = document.getElementById('pref-2h').checked;
+      state.prefs.newPost = document.getElementById('pref-new').checked;
+      localStorage.setItem('sti_prefs', JSON.stringify(state.prefs));
+    }
+
+    function toggleDark() {
+      state.prefs.dark = document.getElementById('pref-dark').checked;
+      document.body.classList.toggle('dark', state.prefs.dark);
+      savePrefs();
+    }
+
+    function toggleComplete(uid) {
+      if (state.completedIds.includes(uid)) {
+        state.completedIds = state.completedIds.filter(id => id !== uid);
+      } else {
+        state.completedIds.push(uid);
+      }
+      localStorage.setItem('sti_completed', JSON.stringify(state.completedIds));
+      renderAll();
+    }
+
+    function resetLocal() {
+      state.completedIds = [];
+      localStorage.removeItem('sti_completed');
+      renderAll();
+    }
+
+    function timeRemaining(isoStr) {
+      if (!isoStr) return 'No due date';
+      const diff = new Date(isoStr) - new Date();
+      if (diff <= 0) return 'Past due';
+      const hrs = Math.floor(diff / 3600000);
+      if (hrs < 48) return `${hrs}h remaining`;
+      return `${Math.ceil(hrs / 24)} days left`;
+    }
+
+    function tagColor(course) {
+      const colors = ['', 'blue', 'green', 'gold'];
+      let hash = 0;
+      for (let i = 0; i < course.length; i++) hash += course.charCodeAt(i);
+      return colors[hash % colors.length];
+    }
+
+    function renderTaskCard(a, showDoneBtn = true) {
+      const isDone = state.completedIds.includes(a.uid);
+      return `
+        <div class="card">
+          <div class="card-top">
+            <span class="course-tag ${tagColor(a.course || 'STI')}">${a.course || 'STI eLMS'}</span>
+            ${showDoneBtn ? `<button class="done-btn ${isDone ? 'checked' : ''}" onclick="toggleComplete('${a.uid}')">${isDone ? '✓ Done' : 'Mark Done'}</button>` : ''}
+          </div>
+          <div class="task-title">${a.title}</div>
+          <div class="task-row">
+            <span>⏰ Due: ${a.due}</span>
+            <span class="time-chip">${isDone ? 'Completed' : timeRemaining(a.due_iso)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const now = new Date();
+      const upcoming = state.assignments.filter(a => !state.completedIds.includes(a.uid) && (!a.due_iso || new Date(a.due_iso) >= now));
+      const completed = state.assignments.filter(a => state.completedIds.includes(a.uid));
+      const missed = state.assignments.filter(a => !state.completedIds.includes(a.uid) && a.due_iso && new Date(a.due_iso) < now);
+
+      // Update Top & Hero Stats
+      document.getElementById('bell-count').textContent = upcoming.length;
+      document.getElementById('hero-due-count').textContent = `${upcoming.length} Assignment${upcoming.length === 1 ? '' : 's'} Due`;
+      document.getElementById('hero-next-due').textContent = upcoming[0] ? `Next: ${upcoming[0].due}` : 'No upcoming deadlines';
+      const total = state.assignments.length;
+      const pct = total ? Math.round((completed.length / total) * 100) : 100;
+      document.getElementById('hero-ring').textContent = `${pct}%`;
+      document.getElementById('hero-done-count').textContent = `${completed.length} / ${total} Done`;
+
+      // Filter Tasks Tab
+      let filtered = upcoming;
+      if (state.filter === 'soon') filtered = upcoming.filter(a => a.due_iso && (new Date(a.due_iso) - now) <= 48 * 3600000);
+      if (state.filter === 'week') filtered = upcoming.filter(a => a.due_iso && (new Date(a.due_iso) - now) <= 7 * 86400000);
+      if (state.filter === 'completed') filtered = completed;
+
+      document.getElementById('tasks-container').innerHTML = filtered.length
+        ? filtered.map(a => renderTaskCard(a)).join('')
+        : `<div class="card"><div class="task-title">No tasks in this view</div><div class="task-row"><span>Your STI eLMS calendar feed is clear here.</span></div></div>`;
+
+      // History Tab
+      const q = (document.getElementById('history-search').value || '').toLowerCase();
+      const histItems = [...completed, ...missed].filter(a => a.title.toLowerCase().includes(q) || (a.course || '').toLowerCase().includes(q));
+      document.getElementById('hist-completed').textContent = `${completed.length} Completed Tasks`;
+      document.getElementById('hist-missed').textContent = `${missed.length} Missed Deadlines`;
+      document.getElementById('hist-rate').textContent = `${pct}%`;
+      document.getElementById('history-container').innerHTML = histItems.length
+        ? histItems.map(a => renderTaskCard(a)).join('')
+        : `<div class="card"><div class="task-title">No past assignments yet</div><div class="task-row"><span>Completed or past-due tasks appear here.</span></div></div>`;
+
+      renderCalendar();
+    }
+
+    function changeMonth(delta) {
+      state.calDate.setMonth(state.calDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function selectCalDay(dateStr) {
+      state.selectedDateStr = dateStr;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const year = state.calDate.getFullYear();
+      const month = state.calDate.getMonth();
+      document.getElementById('cal-month-label').textContent = state.calDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDow = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const dueDates = new Set(state.assignments.filter(a => a.due_iso).map(a => a.due_iso.slice(0, 10)));
+
+      let html = ['S','M','T','W','T','F','S'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+      for (let i = 0; i < firstDow; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cls = ['cal-day', iso === state.selectedDateStr ? 'selected' : '', iso === todayStr ? 'today' : ''].join(' ');
+        html += `<div class="${cls}" onclick="selectCalDay('${iso}')">${d}${dueDates.has(iso) ? '<span class="cal-dot"></span>' : ''}</div>`;
+      }
+      document.getElementById('cal-grid').innerHTML = html;
+
+      const dayTasks = state.assignments.filter(a => a.due_iso && a.due_iso.startsWith(state.selectedDateStr));
+      document.getElementById('cal-selected-label').textContent = `Schedule for ${state.selectedDateStr} • ${dayTasks.length} Task(s)`;
+      document.getElementById('cal-day-tasks').innerHTML = dayTasks.length
+        ? dayTasks.map(a => renderTaskCard(a)).join('')
+        : `<div class="card"><div class="task-row"><span>No assignments due on this date.</span></div></div>`;
+    }
+
+    document.querySelectorAll('#task-pills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#task-pills .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    async function fetchAssignments(manual = false) {
+      try {
+        const res = await fetch('./data/assignments.json?t=' + Date.now());
+        const data = await res.json();
+        state.assignments = data.assignments || [];
+        state.updatedAt = data.updated_at;
+        const label = data.updated_at ? `Synced ${data.updated_at}` : 'Connected • Run GitHub Action to sync';
+        document.getElementById('sync-label').textContent = label;
+        document.getElementById('settings-sync-time').textContent = data.updated_at || 'Not synced yet';
+        renderAll();
+      } catch (e) {
+        if (manual) alert('Could not load assignments.json yet.');
+      }
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      return Uint8Array.from([...atob(base64)].map(c => c.charCodeAt(0)));
+    }
+
+    async function enablePush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        alert('On iPhone, tap Share > Add to Home Screen first, then open the app from your Home Screen.');
+        return;
+      }
+      const reg = await navigator.serviceWorker.register('./sw.js');
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return alert('Please allow notifications in iOS Settings.');
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+      document.getElementById('sub-json').value = JSON.stringify(sub);
+      document.getElementById('sub-panel').classList.remove('hidden');
+      initSettings();
+    }
+
+    function copySub() {
+      const el = document.getElementById('sub-json');
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert('Copied! Paste into GitHub Secret PUSH_SUBSCRIPTION.');
+    }
+
+    async function sendTestNotification() {
+      if (!('serviceWorker' in navigator)) return alert('Service Worker not available in this browser.');
+      const reg = await navigator.serviceWorker.register('./sw.js');
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        reg.showNotification('STI eLMS Notifier Test', {
+          body: 'Push alerts are working on your iPhone!',
+          icon: 'https://cdn-icons-png.flaticon.com/512/2997/2997322.png'
+        });
+      } else {
+        alert('Enable notifications first.');
+      }
+    }
+
+    initSettings();
+    fetchAssignments();
+  </script>
+</body>
+</html>
