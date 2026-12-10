@@ -1,5 +1,5 @@
 {
-  "updated_at": "Dec 10, 02:09 AM",
+  "updated_at": "Dec 10, 11:53 AM",
   "assignments": [
     {
       "uid": "ClassStartEvent-5684310",
@@ -541,20 +541,6 @@
       "due_iso": "2026-12-11T00:00:00+08:00"
     },
     {
-      "uid": "ClassFinishEvent-5684310",
-      "course": "STI eLMS",
-      "title": "Course ends: Euthenics 1 - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5684468",
-      "course": "STI eLMS",
-      "title": "Course ends: Art Appreciation - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
       "uid": "ClassFinishEvent-5684576",
       "course": "STI eLMS",
       "title": "Course ends: Multicultural Diversity in Workplace for the Tourism Professional - SY2627-1T",
@@ -569,32 +555,46 @@
       "due_iso": "2026-12-12T23:59:00+08:00"
     },
     {
-      "uid": "ClassFinishEvent-5690608",
-      "course": "STI eLMS",
-      "title": "Course ends: Foreign Language 1 - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5692912",
-      "course": "STI eLMS",
-      "title": "Course ends: Computer Productivity Tools - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
-      "uid": "ClassFinishEvent-5692915",
-      "course": "STI eLMS",
-      "title": "Course ends: Micro Perspective of Tourism and Hospitality - SY2627-1T",
-      "due": "Dec 12, 2026",
-      "due_iso": "2026-12-12T23:59:00+08:00"
-    },
-    {
       "uid": "ClassFinishEvent-5693062",
       "course": "STI eLMS",
       "title": "Course ends: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
       "due": "Dec 12, 2026",
       "due_iso": "2026-12-12T23:59:00+08:00"
+    },
+    {
+      "uid": "ClassFinishEvent-5684310",
+      "course": "STI eLMS",
+      "title": "Course ends: Euthenics 1 - SY2627-1T",
+      "due": "Dec 18, 2026",
+      "due_iso": "2026-12-18T23:59:00+08:00"
+    },
+    {
+      "uid": "ClassFinishEvent-5684468",
+      "course": "STI eLMS",
+      "title": "Course ends: Art Appreciation - SY2627-1T",
+      "due": "Dec 18, 2026",
+      "due_iso": "2026-12-18T23:59:00+08:00"
+    },
+    {
+      "uid": "ClassFinishEvent-5690608",
+      "course": "STI eLMS",
+      "title": "Course ends: Foreign Language 1 - SY2627-1T",
+      "due": "Dec 18, 2026",
+      "due_iso": "2026-12-18T23:59:00+08:00"
+    },
+    {
+      "uid": "ClassFinishEvent-5692912",
+      "course": "STI eLMS",
+      "title": "Course ends: Computer Productivity Tools - SY2627-1T",
+      "due": "Dec 18, 2026",
+      "due_iso": "2026-12-18T23:59:00+08:00"
+    },
+    {
+      "uid": "ClassFinishEvent-5692915",
+      "course": "STI eLMS",
+      "title": "Course ends: Micro Perspective of Tourism and Hospitality - SY2627-1T",
+      "due": "Dec 18, 2026",
+      "due_iso": "2026-12-18T23:59:00+08:00"
     }
   ],
   "notified": {}
