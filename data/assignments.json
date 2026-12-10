@@ -1,5 +1,5 @@
 {
-  "updated_at": "Dec 10, 12:01 PM",
+  "updated_at": "Dec 11, 03:33 AM",
   "assignments": [
     {
       "uid": "ClassStartEvent-5684310",
@@ -539,6 +539,13 @@
       "title": "Assignment due: 12 Performance Task 1 - ARG",
       "due": "Dec 11, 12:00 AM",
       "due_iso": "2026-12-11T00:00:00+08:00"
+    },
+    {
+      "uid": "AssignmentEvent-58659868",
+      "course": "STI eLMS",
+      "title": "Assignment due: 09 Performance Task 1",
+      "due": "Dec 11, 11:59 AM",
+      "due_iso": "2026-12-11T11:59:00+08:00"
     },
     {
       "uid": "ClassFinishEvent-5684576",
