@@ -1,5 +1,5 @@
 {
-  "updated_at": "Dec 14, 06:42 PM",
+  "updated_at": "Dec 15, 04:00 PM",
   "assignments": [
     {
       "uid": "ClassStartEvent-5684310",
@@ -534,13 +534,6 @@
       "due_iso": "2026-12-10T14:30:00+08:00"
     },
     {
-      "uid": "AssignmentEvent-58659763",
-      "course": "STI eLMS",
-      "title": "Assignment due: 12 Performance Task 1 - ARG",
-      "due": "Dec 11, 12:00 AM",
-      "due_iso": "2026-12-11T00:00:00+08:00"
-    },
-    {
       "uid": "AssignmentEvent-58659868",
       "course": "STI eLMS",
       "title": "Assignment due: 09 Performance Task 1",
@@ -567,6 +560,13 @@
       "title": "Course ends: Introduction to Meetings Incentives, Conferences, and Events Management (MICE) - SY2627-1T",
       "due": "Dec 12, 2026",
       "due_iso": "2026-12-12T23:59:00+08:00"
+    },
+    {
+      "uid": "AssignmentEvent-58659763",
+      "course": "STI eLMS",
+      "title": "Assignment due: 12 Performance Task 1 - ARG",
+      "due": "Dec 15, 10:00 PM",
+      "due_iso": "2026-12-15T22:00:00+08:00"
     },
     {
       "uid": "ClassFinishEvent-5684310",
