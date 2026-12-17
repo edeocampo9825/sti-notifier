@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sti-elms-notifier-v2';
+const CACHE_NAME = 'sti-elms-notifier-v3';
 const STATIC_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -21,7 +21,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
 
-  // Network-first so GitHub Pages updates appear immediately
   event.respondWith(
     fetch(event.request)
       .then((res) => {

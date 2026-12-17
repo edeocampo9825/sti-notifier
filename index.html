@@ -137,7 +137,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle Organic Decorative Background Shapes */
     .bg-decor {
       position: fixed;
       inset: 0;
@@ -687,7 +686,7 @@
       align-items: center;
     }
 
-    /* Sub-pages (Courses, Calendar, Settings) */
+    /* Sub-pages */
     .section-card {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -709,7 +708,6 @@
       margin-bottom: 16px;
     }
 
-    /* Course Cards */
     .course-card {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -1044,6 +1042,7 @@
       font-weight: 600;
       margin-bottom: 14px;
       display: none;
+      word-break: break-word;
     }
 
     .toast-banner.show {
@@ -1345,7 +1344,7 @@
         <select id="courseFilter" class="select-clean" onchange="renderAssignments()">
           <option value="ALL">All Courses</option>
         </select>
-        <button id="syncNowBtn" class="btn btn-gold" onclick="triggerManualSync()">
+        <button id="syncNowBtn" class="btn btn-gold" onclick="triggerManualSync(false)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
           </svg>
@@ -1403,10 +1402,10 @@
           <span id="settingsConnBadge" class="status-chip" style="background:var(--stat-soon-bg);color:var(--stat-soon-icon);">Not Connected</span>
         </div>
         <p id="settingsUrlText" style="font-size:12.5px;color:var(--text-muted);margin-bottom:4px;">No calendar link saved yet.</p>
-        <p id="settingsSyncText" style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Auto-syncs every 15 minutes in the cloud.</p>
+        <p id="settingsSyncText" style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Auto-syncs every 2 hours in the cloud &amp; on app open.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-gold" onclick="openModal('connectModal')">Configure Calendar Link</button>
-          <button class="btn btn-outline" onclick="triggerManualSync()">Sync Now</button>
+          <button class="btn btn-outline" onclick="triggerManualSync(false)">Sync Now</button>
         </div>
       </div>
 
@@ -1551,6 +1550,7 @@
     const SUPABASE_URL = "https://afnukpxiqiuhthddeoxh.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_e9ZVhvp8l8k3ETxOYDrymg_P7f3xc3Y";
     const REDIRECT_URL = "https://edeocampo9825.github.io/sti-notifier/";
+    const AUTO_SYNC_INTERVAL_MS = 2 * 60 * 60 * 1000; // Every 2 hours
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -1561,6 +1561,7 @@
     let notifications = [];
     let connectionInfo = null;
     let activeDetailTaskId = null;
+    let autoSyncInProgress = false;
 
     // Calendar view state
     let calViewDate = new Date();
@@ -1571,6 +1572,25 @@
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
+    }
+
+    // Extract real error details from Supabase FunctionsHttpError
+    async function extractFunctionError(error, data) {
+      if (data?.error) return String(data.error);
+      if (error) {
+        try {
+          if (error.context && typeof error.context.json === "function") {
+            const body = await error.context.json();
+            if (body?.error) return String(body.error);
+            if (body?.message) return String(body.message);
+          } else if (error.context && typeof error.context.text === "function") {
+            const txt = await error.context.text();
+            if (txt) return txt;
+          }
+        } catch (_) {}
+        return error.message || "Edge Function request failed.";
+      }
+      return "Unknown Edge Function error.";
     }
 
     // Theme Initialization
@@ -1607,7 +1627,7 @@
       el.textContent = msg;
       el.className = `toast-banner show ${isError ? "error" : "ok"}`;
       if (!isError) {
-        setTimeout(() => el.classList.remove("show"), 5000);
+        setTimeout(() => el.classList.remove("show"), 5500);
       }
     }
 
@@ -1625,7 +1645,6 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    // Close modals when tapping backdrop
     document.querySelectorAll(".modal-overlay").forEach((overlay) => {
       overlay.addEventListener("click", (e) => {
         if (e.target === overlay) overlay.classList.remove("open");
@@ -1748,6 +1767,20 @@
       document.getElementById("bottomNav").classList.remove("hidden");
       updateGreeting(user);
       await loadDashboardData();
+      await maybeAutoSyncIfStale();
+    }
+
+    async function maybeAutoSyncIfStale() {
+      if (!currentUser || !connectionInfo || connectionInfo.status !== "connected" || autoSyncInProgress) return;
+      const lastSyncMs = connectionInfo.last_synced_at ? new Date(connectionInfo.last_synced_at).getTime() : 0;
+      if (Date.now() - lastSyncMs >= AUTO_SYNC_INTERVAL_MS) {
+        autoSyncInProgress = true;
+        try {
+          await triggerManualSync(true);
+        } finally {
+          autoSyncInProgress = false;
+        }
+      }
     }
 
     async function loadDashboardData() {
@@ -1808,8 +1841,8 @@
         badge.style.color = "var(--badge-done-text)";
         urlText.textContent = connectionInfo.url_masked ? `Feed: ${connectionInfo.url_masked}` : "Encrypted STI eLMS iCal Feed";
         syncText.textContent = connectionInfo.last_synced_at
-          ? `Last synced: ${formatManilaDate(connectionInfo.last_synced_at)}`
-          : "Connected — ready to sync.";
+          ? `Last synced: ${formatManilaDate(connectionInfo.last_synced_at)} • Auto-syncs every 2 hrs`
+          : "Connected — auto-syncs every 2 hours.";
       }
     }
 
@@ -1831,8 +1864,9 @@
             url: icalUrl
           }
         });
-        if (error) throw new Error(error.message || "Edge Function error");
-        if (data?.error) throw new Error(data.error);
+        if (error || data?.error) {
+          throw new Error(await extractFunctionError(error, data));
+        }
 
         document.getElementById("icalUrlInput").value = "";
         closeModal("connectModal");
@@ -1840,16 +1874,16 @@
         showAlert("dashAlert", `Calendar synced! ${count} activities loaded (${data.added || 0} new).`);
         await loadDashboardData();
       } catch (err) {
-        alert(err.message || "Could not connect calendar URL.");
+        alert(`Sync Error: ${err.message || "Could not connect calendar URL."}`);
       } finally {
         btn.disabled = false;
         btn.textContent = "Save & Sync Now";
       }
     }
 
-    async function triggerManualSync() {
+    async function triggerManualSync(silent = false) {
       const btn = document.getElementById("syncNowBtn");
-      if (btn) {
+      if (btn && !silent) {
         btn.disabled = true;
         btn.textContent = "Syncing...";
       }
@@ -1857,15 +1891,20 @@
         const { data, error } = await sb.functions.invoke("calendar-sync", {
           body: { action: "sync" }
         });
-        if (error) throw new Error(error.message || "Sync failed");
-        if (data?.error) throw new Error(data.error);
+        if (error || data?.error) {
+          throw new Error(await extractFunctionError(error, data));
+        }
 
-        showAlert("dashAlert", `Sync complete: ${data.added || 0} added, ${data.updated || 0} updated.`);
+        if (!silent) {
+          showAlert("dashAlert", `Sync complete: ${data.added || 0} added, ${data.updated || 0} updated.`);
+        }
         await loadDashboardData();
       } catch (err) {
-        showAlert("dashAlert", err.message || "Sync failed.", true);
+        if (!silent) {
+          showAlert("dashAlert", `Sync Error: ${err.message || "Sync failed."}`, true);
+        }
       } finally {
-        if (btn) {
+        if (btn && !silent) {
           btn.disabled = false;
           btn.textContent = "Sync Now";
         }
@@ -2306,12 +2345,21 @@
       }
     });
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        maybeAutoSyncIfStale();
+      }
+    });
+
     (async function init() {
       const { data } = await sb.auth.getSession();
       if (data?.session?.user) {
         await onUserAuthenticated(data.session.user);
       }
-      setInterval(renderAssignments, 60000);
+      setInterval(() => {
+        renderAssignments();
+        maybeAutoSyncIfStale();
+      }, 60000);
     })();
   </script>
 </body>
