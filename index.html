@@ -2,545 +2,1312 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2997/2997322.png" />
-  <title>STI eLMS Notifier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003366" />
+  <title>STI eLMS Assignment Notifier</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --blue: #0057b8;
-      --blue-dark: #003f88;
-      --gold: #ffd100;
-      --bg: #f1f5f9;
+      --sti-navy: #003366;
+      --sti-blue: #0055a5;
+      --sti-gold: #f5b800;
+      --sti-gold-dark: #d99b00;
+      --bg: #f3f6fa;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --red: #dc2626;
-      --orange: #ea580c;
+      --text: #14213d;
+      --muted: #5c6b82;
+      --border: #dde4ee;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --shadow: 0 4px 18px rgba(0, 35, 75, 0.07);
+      --radius: 14px;
     }
-    body.dark {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 84px); transition: background 0.2s, color 0.2s; }
 
-    /* Top Brand Bar */
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--gold)); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.85rem; }
-    .brand-title { font-weight: 800; font-size: 1rem; color: var(--blue); line-height: 1.1; }
-    body.dark .brand-title { color: var(--gold); }
-    .brand-sub { font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .bell-btn { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; color: var(--text); }
-    .badge { position: absolute; top: -4px; right: -4px; background: var(--blue); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
-    .avatar-chip { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; }
-    .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
 
-    /* Page Header */
-    .page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .page-head h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
-    .sync-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
-    .refresh-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--sti-navy) 0%, var(--sti-blue) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
 
-    /* Hero Summary Card */
-    .hero { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px; border-bottom: 3px solid var(--gold); box-shadow: 0 8px 20px rgba(0, 87, 184, 0.18); }
-    .hero-grid { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .hero-stat-big { font-size: 1.15rem; font-weight: 700; }
-    .hero-stat-sub { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
-    .ring { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
-    .hero-banner { margin-top: 12px; background: rgba(255,255,255,0.12); padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    /* Filter Pills */
-    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-    /* Task Cards */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .course-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #fff; background: var(--orange); }
-    .course-tag.blue { background: var(--blue); }
-    .course-tag.green { background: var(--green); }
-    .course-tag.gold { background: #ca8a04; }
-    .task-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 6px; }
-    .task-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); gap: 8px; }
-    .time-chip { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.72rem; white-space: nowrap; }
-    body.dark .time-chip { background: #451a03; color: #fcd34d; }
-    .done-btn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 4px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
-    .done-btn.checked { background: #dcfce7; border-color: var(--green); color: #166534; }
+    .brand-badge {
+      background: var(--sti-gold);
+      color: var(--sti-navy);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      letter-spacing: 0.4px;
+    }
 
-    /* Calendar Grid */
-    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; }
-    .cal-nav { background: var(--bg); border: none; color: var(--blue); font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-    .cal-dow { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
-    .cal-day { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; position: relative; }
-    .cal-day.selected { background: var(--blue); color: #fff; }
-    .cal-day.today:not(.selected) { border: 1.5px solid var(--blue); }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); margin-top: 2px; }
-    .cal-day.selected .cal-dot { background: var(--gold); }
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
 
-    /* Search & Settings Controls */
-    .search-input, .text-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.88rem; margin-bottom: 10px; }
-    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); margin: 14px 0 6px; text-transform: uppercase; }
-    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
-    .setting-row:last-child { border-bottom: none; }
-    .primary-btn { width: 100%; background: var(--blue); color: #fff; border: none; padding: 12px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-top: 6px; }
-    .secondary-btn { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px; border-radius: 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer; margin-top: 6px; }
-    textarea.sub-box { width: 100%; height: 78px; background: #0f172a; color: #38bdf8; border-radius: 8px; padding: 8px; font-size: 0.72rem; border: 1px solid var(--border); margin-top: 8px; }
+    .brand p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
 
-    /* Bottom Tab Bar */
-    .tabbar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px); z-index: 50; }
-    .tab { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
-    .tab.active { color: var(--blue); }
-    body.dark .tab.active { color: var(--gold); }
-    .tab-icon { font-size: 1.15rem; }
-    .view { display: none; }
-    .view.active { display: block; }
-    .hidden { display: none; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--sti-gold);
+      color: var(--sti-navy);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #ffca28;
+    }
+
+    .btn-primary {
+      background: var(--sti-blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--sti-navy);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .badge-count {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    /* Auth Screen */
+    .auth-wrap {
+      max-width: 440px;
+      margin: 44px auto;
+      padding: 0 16px;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .auth-header .logo-pill {
+      display: inline-block;
+      background: var(--sti-navy);
+      color: var(--sti-gold);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .auth-header h2 {
+      font-size: 22px;
+      color: var(--sti-navy);
+    }
+
+    .auth-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #eef3f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--sti-navy);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--sti-blue);
+      box-shadow: 0 0 0 3px rgba(0, 85, 165, 0.12);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Connection Bar */
+    .conn-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--sti-gold);
+    }
+
+    .conn-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .status-connected {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .status-disconnected {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .status-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--sti-navy);
+    }
+
+    .stat-card.overdue .stat-value { color: var(--danger); }
+    .stat-card.soon .stat-value { color: var(--warn); }
+    .stat-card.done .stat-value { color: var(--ok); }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--sti-navy);
+      color: #fff;
+      border-color: var(--sti-navy);
+    }
+
+    .search-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      max-width: 460px;
+      justify-content: flex-end;
+    }
+
+    /* Assignment List */
+    .task-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .task-card.overdue {
+      border-left: 4px solid var(--danger);
+    }
+
+    .task-card.soon {
+      border-left: 4px solid var(--warn);
+    }
+
+    .task-card.completed {
+      opacity: 0.68;
+      border-left: 4px solid var(--ok);
+    }
+
+    .task-left {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--sti-blue);
+      cursor: pointer;
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: #e8f1fb;
+      color: var(--sti-blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-due {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef3f9;
+      color: var(--sti-navy);
+    }
+
+    .countdown-badge.overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .countdown-badge.soon {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 44, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      color: var(--sti-navy);
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .steps-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .steps-box ol {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .steps-box li {
+      margin-bottom: 4px;
+    }
+
+    .notif-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .notif-item.unread {
+      background: #f0f7ff;
+      border-color: #bfdbfe;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .task-card {
+        flex-direction: column;
+      }
+      .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Shared Top Header -->
-  <div class="topbar">
-    <div class="brand">
-      <div class="logo-badge">STI</div>
-      <div>
-        <div class="brand-title">STI College</div>
-        <div class="brand-sub">eLMS NOTIFIER</div>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">STI eLMS</span>
+        <div>
+          <h1>Assignment Notifier</h1>
+          <p id="userSubtitle">Multi-User Cloud Sync &amp; Deadline Tracker</p>
+        </div>
+      </div>
+      <div id="navActions" class="topbar-actions hidden">
+        <button id="syncNowBtn" class="btn btn-gold" onclick="triggerManualSync()">Sync Now</button>
+        <button id="notifBtn" class="btn btn-ghost" onclick="openModal('notifModal')">
+          Alerts <span id="notifBadge" class="badge-count hidden">0</span>
+        </button>
+        <button class="btn btn-ghost" onclick="openModal('connectModal')">Calendar Link</button>
+        <button class="btn btn-ghost" onclick="signOutUser()">Sign Out</button>
       </div>
     </div>
-    <div class="top-actions">
-      <button class="bell-btn" onclick="switchTab('settings')" title="Notification Settings">
-        🔔<span class="badge" id="bell-count">0</span>
-      </button>
-      <div class="avatar-chip">
-        <div class="avatar" id="header-initials">ST</div>
-        <span id="header-name">Student</span>
+  </header>
+
+  <!-- Authentication View -->
+  <section id="authSection" class="auth-wrap">
+    <div class="card">
+      <div class="auth-header">
+        <span class="logo-pill">STI STUDENT PORTAL</span>
+        <h2>Sign in to Your Tracker</h2>
+        <p>Your eLMS calendar feed is encrypted server-side and synced every 15 minutes.</p>
+      </div>
+
+      <div class="tabs">
+        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
+        <button id="tabSignup" class="tab-btn" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <div id="authAlert" class="alert"></div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div id="nameGroup" class="form-group hidden">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" class="input" type="text" placeholder="Juan Dela Cruz" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" class="input" type="email" required placeholder="student@sti.edu.ph" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" class="input" type="password" required minlength="6" placeholder="At least 6 characters" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 11px;">
+          Sign In
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 12px;">
+        <button type="button" onclick="handlePasswordReset()" style="background:none;border:none;color:var(--sti-blue);font-size:12.5px;font-weight:600;cursor:pointer;">
+          Forgot password?
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard View -->
+  <main id="dashboardSection" class="container hidden">
+    <div id="dashAlert" class="alert"></div>
+
+    <!-- Calendar Connection Status Banner -->
+    <div class="card conn-card">
+      <div class="conn-meta">
+        <span id="connStatusPill" class="status-pill status-disconnected">Not Connected</span>
+        <strong id="connUrlMasked" style="font-size: 14px;">Link your private STI eLMS iCalendar (.ics) feed to start tracking assignments.</strong>
+        <span id="connLastSync" style="font-size: 12px; color: var(--muted);">Auto-sync runs every 15 minutes in the cloud.</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="openModal('connectModal')">Configure Calendar</button>
+        <button id="enablePushBtn" class="btn btn-outline" onclick="requestBrowserNotifications()">Enable Browser Alerts</button>
+      </div>
+    </div>
+
+    <!-- Summary Counters -->
+    <div class="stats-grid">
+      <div class="stat-card overdue">
+        <div class="stat-label">Overdue</div>
+        <div id="statOverdue" class="stat-value">0</div>
+      </div>
+      <div class="stat-card soon">
+        <div class="stat-label">Due Within 24h</div>
+        <div id="statSoon" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Upcoming</div>
+        <div id="statUpcoming" class="stat-value">0</div>
+      </div>
+      <div class="stat-card done">
+        <div class="stat-label">Completed</div>
+        <div id="statCompleted" class="stat-value">0</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="toolbar">
+      <div class="filter-pills">
+        <button class="pill active" data-filter="active" onclick="setFilter('active', this)">All Active</button>
+        <button class="pill" data-filter="soon" onclick="setFilter('soon', this)">Due Soon (24h)</button>
+        <button class="pill" data-filter="overdue" onclick="setFilter('overdue', this)">Overdue</button>
+        <button class="pill" data-filter="completed" onclick="setFilter('completed', this)">Completed</button>
+      </div>
+      <div class="search-group">
+        <select id="courseFilter" class="input" style="max-width: 190px;" onchange="renderAssignments()">
+          <option value="ALL">All Courses</option>
+        </select>
+        <input id="searchInput" class="input" style="max-width: 240px;" type="search" placeholder="Search tasks..." oninput="renderAssignments()" />
+      </div>
+    </div>
+
+    <!-- Assignment Cards -->
+    <div id="taskList" class="task-list"></div>
+  </main>
+
+  <!-- Connect Calendar Modal -->
+  <div id="connectModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Connect STI eLMS Calendar</h3>
+        <button class="close-btn" onclick="closeModal('connectModal')">&times;</button>
+      </div>
+
+      <div class="steps-box">
+        <strong>How to copy your private STI eLMS calendar link:</strong>
+        <ol>
+          <li>Log in to <strong>elms.sti.edu</strong> and open your <strong>Calendar</strong>.</li>
+          <li>Scroll to the bottom and click <strong>Export calendar</strong>.</li>
+          <li>Select <strong>All events</strong> and <strong>Recent and next 60 days</strong>.</li>
+          <li>Click <strong>Get calendar URL</strong>, copy the full <code>https://...</code> link, and paste it below.</li>
+        </ol>
+      </div>
+
+      <form onsubmit="handleConnectCalendar(event)">
+        <div class="form-group">
+          <label for="icalUrlInput">STI eLMS Private iCalendar URL (.ics)</label>
+          <input id="icalUrlInput" class="input" type="url" required placeholder="https://elms.sti.edu/calendar/export_execute.php?..." />
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+          <button id="disconnectBtn" type="button" class="btn btn-danger hidden" onclick="handleDisconnectCalendar()">
+            Disconnect &amp; Delete Data
+          </button>
+          <div style="display: flex; gap: 8px; margin-left: auto;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('connectModal')">Cancel</button>
+            <button id="connectSubmitBtn" type="submit" class="btn btn-primary">Save &amp; Sync Now</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assignment Detail Modal -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Assignment Details</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <p id="detailCourse" style="font-size: 13px; font-weight: 700; color: var(--sti-blue); margin-bottom: 6px;"></p>
+      <p id="detailDue" style="font-size: 13px; color: var(--muted); margin-bottom: 14px;"></p>
+      <div id="detailDesc" style="background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13.5px; white-space: pre-wrap; margin-bottom: 16px;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn btn-outline" onclick="closeModal('detailModal')">Close</button>
+        <a id="detailElmsLink" href="https://elms.sti.edu" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+          Open in STI eLMS
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- TAB 1: TASKS -->
-  <section id="view-tasks" class="view active">
-    <div class="page-head">
-      <div>
-        <h1>STI Tasks</h1>
-        <div class="sync-meta"><span class="dot-live"></span> <span id="sync-label">Waiting for sync...</span></div>
+  <!-- Notifications Modal -->
+  <div id="notifModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Deadline &amp; Task Alerts</h3>
+        <button class="close-btn" onclick="closeModal('notifModal')">&times;</button>
       </div>
-      <button class="refresh-btn" onclick="fetchAssignments(true)">↻ Refresh</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span style="font-size: 12.5px; color: var(--muted);">Recent alerts from background syncs</span>
+        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;" onclick="markAllNotificationsRead()">Mark All Read</button>
+      </div>
+      <div id="notifList"></div>
     </div>
-
-    <div class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-stat-big" id="hero-due-count">0 Assignments Due</div>
-          <div class="hero-stat-sub" id="hero-next-due">All caught up!</div>
-        </div>
-        <div class="ring" id="hero-ring">100%</div>
-        <div>
-          <div class="hero-stat-big" id="hero-done-count">0 / 0 Done</div>
-          <div class="hero-stat-sub">Completed this term</div>
-        </div>
-      </div>
-      <div class="hero-banner" id="hero-push-banner">🔔 Tap Settings to enable iOS Push Alerts</div>
-    </div>
-
-    <div class="pills" id="task-pills">
-      <button class="pill active" data-filter="upcoming">Upcoming</button>
-      <button class="pill" data-filter="soon">Due Soon (48h)</button>
-      <button class="pill" data-filter="week">This Week</button>
-      <button class="pill" data-filter="completed">Completed</button>
-    </div>
-
-    <div id="tasks-container"></div>
-
-    <div class="card">
-      <div class="task-row">
-        <div>
-          <strong style="color:var(--text)">Push Notifications</strong><br/>
-          <span id="push-status-text">Configure iOS lock-screen alerts</span>
-        </div>
-        <button class="done-btn" onclick="sendTestNotification()">Test Alert</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: CALENDAR -->
-  <section id="view-calendar" class="view">
-    <div class="page-head">
-      <div>
-        <h1>Calendar</h1>
-        <div class="sync-meta"><span class="dot-live"></span> Deadline Schedule</div>
-      </div>
-      <button class="refresh-btn" onclick="fetchAssignments(true)">↻ Refresh</button>
-    </div>
-
-    <div class="card">
-      <div class="cal-header">
-        <button class="cal-nav" onclick="changeMonth(-1)">◀</button>
-        <span id="cal-month-label">Month Year</span>
-        <button class="cal-nav" onclick="changeMonth(1)">▶</button>
-      </div>
-      <div class="cal-grid" id="cal-grid"></div>
-    </div>
-
-    <div class="section-label" id="cal-selected-label">Selected Date</div>
-    <div id="cal-day-tasks"></div>
-  </section>
-
-  <!-- TAB 3: HISTORY -->
-  <section id="view-history" class="view">
-    <div class="page-head">
-      <div>
-        <h1>Task History</h1>
-        <div class="sync-meta">Completed & past assignments</div>
-      </div>
-    </div>
-
-    <div class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-stat-big" id="hist-completed">0 Completed Tasks</div>
-          <div class="hero-stat-sub" id="hist-missed">0 Missed Deadlines</div>
-        </div>
-        <div class="ring" id="hist-rate">100%</div>
-      </div>
-    </div>
-
-    <input type="search" class="search-input" id="history-search" placeholder="🔍 Search past assignments..." oninput="renderAll()" />
-    <div id="history-container"></div>
-  </section>
-
-  <!-- TAB 4: SETTINGS -->
-  <section id="view-settings" class="view">
-    <div class="page-head">
-      <div>
-        <h1>Settings</h1>
-        <div class="sync-meta">Profile, Sync & Push Alerts</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="section-label" style="margin-top:0">Student Profile</div>
-      <input class="text-input" id="prof-name" placeholder="Full Name (e.g. Juan Dela Cruz)" oninput="saveProfile()" />
-      <input class="text-input" id="prof-course" placeholder="Campus & Program (e.g. STI Manila • 3rd Year BSIT)" style="margin-bottom:0" oninput="saveProfile()" />
-    </div>
-
-    <div class="section-label">iOS Push Notifications</div>
-    <div class="card">
-      <button class="primary-btn" id="enable-push-btn" onclick="enablePush()">Enable iOS Push Notifications</button>
-      <div id="sub-panel" class="hidden">
-        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 4px">Copy this JSON into GitHub Secret <b>PUSH_SUBSCRIPTION</b>:</p>
-        <textarea class="sub-box" id="sub-json" readonly></textarea>
-        <button class="secondary-btn" onclick="copySub()">Copy Subscription JSON</button>
-      </div>
-      <div class="setting-row">
-        <span>24 Hours Before Due</span>
-        <input type="checkbox" id="pref-24h" checked onchange="savePrefs()" />
-      </div>
-      <div class="setting-row">
-        <span>2 Hours Before Due</span>
-        <input type="checkbox" id="pref-2h" checked onchange="savePrefs()" />
-      </div>
-      <div class="setting-row">
-        <span>Notify on New Assignment</span>
-        <input type="checkbox" id="pref-new" checked onchange="savePrefs()" />
-      </div>
-      <button class="secondary-btn" onclick="sendTestNotification()">Send Test Notification</button>
-    </div>
-
-    <div class="section-label">App Preferences</div>
-    <div class="card">
-      <div class="setting-row">
-        <span>Dark Mode</span>
-        <input type="checkbox" id="pref-dark" onchange="toggleDark()" />
-      </div>
-      <div class="setting-row">
-        <span>Last Cloud Sync</span>
-        <span id="settings-sync-time" style="color:var(--muted);font-size:0.8rem">Never</span>
-      </div>
-      <button class="secondary-btn" style="color:var(--red)" onclick="resetLocal()">Reset Completed Checkmarks</button>
-    </div>
-  </section>
-
-  <!-- Bottom Navigation -->
-  <nav class="tabbar">
-    <button class="tab active" data-tab="tasks" onclick="switchTab('tasks')"><span class="tab-icon">📋</span>Tasks</button>
-    <button class="tab" data-tab="calendar" onclick="switchTab('calendar')"><span class="tab-icon">📅</span>Calendar</button>
-    <button class="tab" data-tab="history" onclick="switchTab('history')"><span class="tab-icon">🕒</span>History</button>
-    <button class="tab" data-tab="settings" onclick="switchTab('settings')"><span class="tab-icon">⚙️</span>Settings</button>
-  </nav>
+  </div>
 
   <script>
-    const VAPID_PUBLIC_KEY = 'BFb3MlkBXNw_Io1cwpaqpNjXP7p5NIHKZXs0rXOUWqKYBn8EUdIPsrMkkAzKIGcbH1r-bee_1H9aHyn6MBRrpOQ';
+    const SUPABASE_URL = "https://afnukpxiqiuhthddeoxh.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_e9ZVhvp8l8k3ETxOYDrymg_P7f3xc3Y";
+    const REDIRECT_URL = "https://edeocampo9825.github.io/sti-notifier/";
 
-    let state = {
-      assignments: [],
-      updatedAt: null,
-      filter: 'upcoming',
-      completedIds: JSON.parse(localStorage.getItem('sti_completed') || '[]'),
-      profile: JSON.parse(localStorage.getItem('sti_profile') || '{"name":"Student","course":"STI College"}'),
-      prefs: JSON.parse(localStorage.getItem('sti_prefs') || '{"h24":true,"h2":true,"newPost":true,"dark":false}'),
-      calDate: new Date(),
-      selectedDateStr: new Date().toISOString().slice(0, 10)
-    };
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('view-' + tabName).classList.add('active');
-      document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
-    }
+    let currentUser = null;
+    let authMode = "login";
+    let currentFilter = "active";
+    let assignments = [];
+    let notifications = [];
+    let connectionInfo = null;
 
-    function initSettings() {
-      document.getElementById('prof-name').value = state.profile.name;
-      document.getElementById('prof-course').value = state.profile.course;
-      document.getElementById('pref-24h').checked = state.prefs.h24;
-      document.getElementById('pref-2h').checked = state.prefs.h2;
-      document.getElementById('pref-new').checked = state.prefs.newPost;
-      document.getElementById('pref-dark').checked = state.prefs.dark;
-      document.body.classList.toggle('dark', !!state.prefs.dark);
-      updateHeaderProfile();
-      if (Notification && Notification.permission === 'granted') {
-        document.getElementById('hero-push-banner').textContent = '🔔 Push Notifications Active • Instant & Deadline Alerts';
-        document.getElementById('push-status-text').textContent = 'Active on this iPhone';
+    // Attach inline PWA manifest
+    (function registerInlineManifest() {
+      const manifest = {
+        name: "STI eLMS Assignment Notifier",
+        short_name: "STI Notifier",
+        start_url: REDIRECT_URL,
+        display: "standalone",
+        background_color: "#f3f6fa",
+        theme_color: "#003366",
+        icons: []
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    function showAlert(elId, msg, isError = false) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = `alert show ${isError ? "alert-error" : "alert-ok"}`;
+      if (!isError) {
+        setTimeout(() => el.classList.remove("show"), 5500);
       }
     }
 
-    function saveProfile() {
-      state.profile.name = document.getElementById('prof-name').value || 'Student';
-      state.profile.course = document.getElementById('prof-course').value || 'STI College';
-      localStorage.setItem('sti_profile', JSON.stringify(state.profile));
-      updateHeaderProfile();
+    function clearAlert(elId) {
+      const el = document.getElementById(elId);
+      el.className = "alert";
+      el.textContent = "";
     }
 
-    function updateHeaderProfile() {
-      const parts = state.profile.name.trim().split(/\s+/);
-      const shortName = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
-      const initials = parts.map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'ST';
-      document.getElementById('header-name').textContent = shortName;
-      document.getElementById('header-initials').textContent = initials;
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
     }
 
-    function savePrefs() {
-      state.prefs.h24 = document.getElementById('pref-24h').checked;
-      state.prefs.h2 = document.getElementById('pref-2h').checked;
-      state.prefs.newPost = document.getElementById('pref-new').checked;
-      localStorage.setItem('sti_prefs', JSON.stringify(state.prefs));
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
-    function toggleDark() {
-      state.prefs.dark = document.getElementById('pref-dark').checked;
-      document.body.classList.toggle('dark', state.prefs.dark);
-      savePrefs();
+    function switchAuthTab(mode) {
+      authMode = mode;
+      clearAlert("authAlert");
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("nameGroup").classList.toggle("hidden", mode === "login");
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
     }
 
-    function toggleComplete(uid) {
-      if (state.completedIds.includes(uid)) {
-        state.completedIds = state.completedIds.filter(id => id !== uid);
-      } else {
-        state.completedIds.push(uid);
-      }
-      localStorage.setItem('sti_completed', JSON.stringify(state.completedIds));
-      renderAll();
-    }
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      clearAlert("authAlert");
+      const btn = document.getElementById("authSubmitBtn");
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const fullName = document.getElementById("fullName").value.trim();
 
-    function resetLocal() {
-      state.completedIds = [];
-      localStorage.removeItem('sti_completed');
-      renderAll();
-    }
-
-    function timeRemaining(isoStr) {
-      if (!isoStr) return 'No due date';
-      const diff = new Date(isoStr) - new Date();
-      if (diff <= 0) return 'Past due';
-      const hrs = Math.floor(diff / 3600000);
-      if (hrs < 48) return `${hrs}h remaining`;
-      return `${Math.ceil(hrs / 24)} days left`;
-    }
-
-    function tagColor(course) {
-      const colors = ['', 'blue', 'green', 'gold'];
-      let hash = 0;
-      for (let i = 0; i < course.length; i++) hash += course.charCodeAt(i);
-      return colors[hash % colors.length];
-    }
-
-    function renderTaskCard(a, showDoneBtn = true) {
-      const isDone = state.completedIds.includes(a.uid);
-      return `
-        <div class="card">
-          <div class="card-top">
-            <span class="course-tag ${tagColor(a.course || 'STI')}">${a.course || 'STI eLMS'}</span>
-            ${showDoneBtn ? `<button class="done-btn ${isDone ? 'checked' : ''}" onclick="toggleComplete('${a.uid}')">${isDone ? '✓ Done' : 'Mark Done'}</button>` : ''}
-          </div>
-          <div class="task-title">${a.title}</div>
-          <div class="task-row">
-            <span>⏰ Due: ${a.due}</span>
-            <span class="time-chip">${isDone ? 'Completed' : timeRemaining(a.due_iso)}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAll() {
-      const now = new Date();
-      const upcoming = state.assignments.filter(a => !state.completedIds.includes(a.uid) && (!a.due_iso || new Date(a.due_iso) >= now));
-      const completed = state.assignments.filter(a => state.completedIds.includes(a.uid));
-      const missed = state.assignments.filter(a => !state.completedIds.includes(a.uid) && a.due_iso && new Date(a.due_iso) < now);
-
-      // Update Top & Hero Stats
-      document.getElementById('bell-count').textContent = upcoming.length;
-      document.getElementById('hero-due-count').textContent = `${upcoming.length} Assignment${upcoming.length === 1 ? '' : 's'} Due`;
-      document.getElementById('hero-next-due').textContent = upcoming[0] ? `Next: ${upcoming[0].due}` : 'No upcoming deadlines';
-      const total = state.assignments.length;
-      const pct = total ? Math.round((completed.length / total) * 100) : 100;
-      document.getElementById('hero-ring').textContent = `${pct}%`;
-      document.getElementById('hero-done-count').textContent = `${completed.length} / ${total} Done`;
-
-      // Filter Tasks Tab
-      let filtered = upcoming;
-      if (state.filter === 'soon') filtered = upcoming.filter(a => a.due_iso && (new Date(a.due_iso) - now) <= 48 * 3600000);
-      if (state.filter === 'week') filtered = upcoming.filter(a => a.due_iso && (new Date(a.due_iso) - now) <= 7 * 86400000);
-      if (state.filter === 'completed') filtered = completed;
-
-      document.getElementById('tasks-container').innerHTML = filtered.length
-        ? filtered.map(a => renderTaskCard(a)).join('')
-        : `<div class="card"><div class="task-title">No tasks in this view</div><div class="task-row"><span>Your STI eLMS calendar feed is clear here.</span></div></div>`;
-
-      // History Tab
-      const q = (document.getElementById('history-search').value || '').toLowerCase();
-      const histItems = [...completed, ...missed].filter(a => a.title.toLowerCase().includes(q) || (a.course || '').toLowerCase().includes(q));
-      document.getElementById('hist-completed').textContent = `${completed.length} Completed Tasks`;
-      document.getElementById('hist-missed').textContent = `${missed.length} Missed Deadlines`;
-      document.getElementById('hist-rate').textContent = `${pct}%`;
-      document.getElementById('history-container').innerHTML = histItems.length
-        ? histItems.map(a => renderTaskCard(a)).join('')
-        : `<div class="card"><div class="task-title">No past assignments yet</div><div class="task-row"><span>Completed or past-due tasks appear here.</span></div></div>`;
-
-      renderCalendar();
-    }
-
-    function changeMonth(delta) {
-      state.calDate.setMonth(state.calDate.getMonth() + delta);
-      renderCalendar();
-    }
-
-    function selectCalDay(dateStr) {
-      state.selectedDateStr = dateStr;
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      const year = state.calDate.getFullYear();
-      const month = state.calDate.getMonth();
-      document.getElementById('cal-month-label').textContent = state.calDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-      const firstDow = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const dueDates = new Set(state.assignments.filter(a => a.due_iso).map(a => a.due_iso.slice(0, 10)));
-
-      let html = ['S','M','T','W','T','F','S'].map(d => `<div class="cal-dow">${d}</div>`).join('');
-      for (let i = 0; i < firstDow; i++) html += `<div></div>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const cls = ['cal-day', iso === state.selectedDateStr ? 'selected' : '', iso === todayStr ? 'today' : ''].join(' ');
-        html += `<div class="${cls}" onclick="selectCalDay('${iso}')">${d}${dueDates.has(iso) ? '<span class="cal-dot"></span>' : ''}</div>`;
-      }
-      document.getElementById('cal-grid').innerHTML = html;
-
-      const dayTasks = state.assignments.filter(a => a.due_iso && a.due_iso.startsWith(state.selectedDateStr));
-      document.getElementById('cal-selected-label').textContent = `Schedule for ${state.selectedDateStr} • ${dayTasks.length} Task(s)`;
-      document.getElementById('cal-day-tasks').innerHTML = dayTasks.length
-        ? dayTasks.map(a => renderTaskCard(a)).join('')
-        : `<div class="card"><div class="task-row"><span>No assignments due on this date.</span></div></div>`;
-    }
-
-    document.querySelectorAll('#task-pills .pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#task-pills .pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        state.filter = btn.dataset.filter;
-        renderAll();
-      });
-    });
-
-    async function fetchAssignments(manual = false) {
+      btn.disabled = true;
       try {
-        const res = await fetch('./data/assignments.json?t=' + Date.now());
-        const data = await res.json();
-        state.assignments = data.assignments || [];
-        state.updatedAt = data.updated_at;
-        const label = data.updated_at ? `Synced ${data.updated_at}` : 'Connected • Run GitHub Action to sync';
-        document.getElementById('sync-label').textContent = label;
-        document.getElementById('settings-sync-time').textContent = data.updated_at || 'Not synced yet';
-        renderAll();
-      } catch (e) {
-        if (manual) alert('Could not load assignments.json yet.');
+        if (authMode === "signup") {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: REDIRECT_URL,
+              data: { full_name: fullName || email.split("@")[0] }
+            }
+          });
+          if (error) throw error;
+          if (data.session) {
+            await onUserAuthenticated(data.session.user);
+          } else {
+            showAlert("authAlert", "Account created! Check your email inbox to confirm your address before signing in.");
+          }
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          if (data.user) {
+            await onUserAuthenticated(data.user);
+          }
+        }
+      } catch (err) {
+        showAlert("authAlert", err.message || "Authentication failed.", true);
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    function urlBase64ToUint8Array(base64String) {
-      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-      return Uint8Array.from([...atob(base64)].map(c => c.charCodeAt(0)));
-    }
-
-    async function enablePush() {
-      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-        alert('On iPhone, tap Share > Add to Home Screen first, then open the app from your Home Screen.');
+    async function handlePasswordReset() {
+      clearAlert("authAlert");
+      const email = document.getElementById("email").value.trim();
+      if (!email) {
+        showAlert("authAlert", "Enter your email address above first, then click Forgot password.", true);
         return;
       }
-      const reg = await navigator.serviceWorker.register('./sw.js');
-      const perm = await Notification.requestPermission();
-      if (perm !== 'granted') return alert('Please allow notifications in iOS Settings.');
-      const sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-      });
-      document.getElementById('sub-json').value = JSON.stringify(sub);
-      document.getElementById('sub-panel').classList.remove('hidden');
-      initSettings();
-    }
-
-    function copySub() {
-      const el = document.getElementById('sub-json');
-      el.select();
-      navigator.clipboard.writeText(el.value);
-      alert('Copied! Paste into GitHub Secret PUSH_SUBSCRIPTION.');
-    }
-
-    async function sendTestNotification() {
-      if (!('serviceWorker' in navigator)) return alert('Service Worker not available in this browser.');
-      const reg = await navigator.serviceWorker.register('./sw.js');
-      const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        reg.showNotification('STI eLMS Notifier Test', {
-          body: 'Push alerts are working on your iPhone!',
-          icon: 'https://cdn-icons-png.flaticon.com/512/2997/2997322.png'
-        });
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT_URL });
+      if (error) {
+        showAlert("authAlert", error.message, true);
       } else {
-        alert('Enable notifications first.');
+        showAlert("authAlert", "Password reset link sent! Check your email.");
       }
     }
 
-    initSettings();
-    fetchAssignments();
+    async function signOutUser() {
+      await sb.auth.signOut();
+      currentUser = null;
+      assignments = [];
+      notifications = [];
+      connectionInfo = null;
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("navActions").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("userSubtitle").textContent = "Multi-User Cloud Sync & Deadline Tracker";
+    }
+
+    async function onUserAuthenticated(user) {
+      currentUser = user;
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("dashboardSection").classList.remove("hidden");
+      document.getElementById("navActions").classList.remove("hidden");
+      const displayName = user.user_metadata?.full_name || user.email;
+      document.getElementById("userSubtitle").textContent = `Signed in as ${displayName}`;
+      await loadDashboardData();
+    }
+
+    async function loadDashboardData() {
+      if (!currentUser) return;
+
+      const [connRes, assignRes, notifRes] = await Promise.all([
+        sb.from("calendar_connections").select("*").eq("user_id", currentUser.id).maybeSingle(),
+        sb.from("assignments").select("*").eq("user_id", currentUser.id).eq("is_deleted", false).order("due_at", { ascending: true }),
+        sb.from("notifications").select("*").eq("user_id", currentUser.id).order("created_at", { ascending: false }).limit(30)
+      ]);
+
+      connectionInfo = connRes.data || null;
+      assignments = assignRes.data || [];
+      notifications = notifRes.data || [];
+
+      renderConnectionBanner();
+      populateCourseFilter();
+      renderAssignments();
+      renderNotifications();
+    }
+
+    function renderConnectionBanner() {
+      const pill = document.getElementById("connStatusPill");
+      const masked = document.getElementById("connUrlMasked");
+      const lastSync = document.getElementById("connLastSync");
+      const disconnectBtn = document.getElementById("disconnectBtn");
+
+      if (!connectionInfo || connectionInfo.status === "disconnected") {
+        pill.className = "status-pill status-disconnected";
+        pill.textContent = "Calendar Not Connected";
+        masked.textContent = "Link your private STI eLMS iCalendar (.ics) feed to start tracking assignments.";
+        lastSync.textContent = "Click 'Configure Calendar' to paste your STI eLMS export link.";
+        disconnectBtn.classList.add("hidden");
+        return;
+      }
+
+      disconnectBtn.classList.remove("hidden");
+      if (connectionInfo.status === "error") {
+        pill.className = "status-pill status-error";
+        pill.textContent = "Sync Warning";
+        masked.textContent = connectionInfo.url_masked || "Connected Calendar";
+        lastSync.textContent = connectionInfo.last_error || "Last sync encountered an error.";
+      } else {
+        pill.className = "status-pill status-connected";
+        pill.textContent = "Connected & Encrypted";
+        masked.textContent = `Feed: ${connectionInfo.url_masked}`;
+        lastSync.textContent = connectionInfo.last_synced_at
+          ? `Last synced: ${formatManilaDate(connectionInfo.last_synced_at)} (Auto-syncs every 15 mins)`
+          : "Connected — ready to sync.";
+      }
+    }
+
+    async function handleConnectCalendar(e) {
+      e.preventDefault();
+      const icalUrl = document.getElementById("icalUrlInput").value.trim();
+      const btn = document.getElementById("connectSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Connecting & Syncing...";
+
+      try {
+        const { data, error } = await sb.functions.invoke("calendar-sync", {
+          body: { action: "connect", ical_url: icalUrl }
+        });
+        if (error) throw new Error(error.message || "Edge Function error");
+        if (data?.error) throw new Error(data.error);
+
+        document.getElementById("icalUrlInput").value = "";
+        closeModal("connectModal");
+        showAlert("dashAlert", `Calendar connected! Synced ${data.total_events || 0} events (${data.added || 0} new).`);
+        await loadDashboardData();
+      } catch (err) {
+        alert(err.message || "Could not connect calendar URL.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save & Sync Now";
+      }
+    }
+
+    async function triggerManualSync() {
+      const btn = document.getElementById("syncNowBtn");
+      btn.disabled = true;
+      btn.textContent = "Syncing...";
+      try {
+        const { data, error } = await sb.functions.invoke("calendar-sync", {
+          body: { action: "sync" }
+        });
+        if (error) throw new Error(error.message || "Sync failed");
+        if (data?.error) throw new Error(data.error);
+
+        showAlert("dashAlert", `Sync complete: ${data.added || 0} added, ${data.updated || 0} updated.`);
+        await loadDashboardData();
+      } catch (err) {
+        showAlert("dashAlert", err.message || "Sync failed.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sync Now";
+      }
+    }
+
+    async function handleDisconnectCalendar() {
+      if (!confirm("Disconnect your STI eLMS calendar and delete all imported assignments and alerts?")) return;
+      const btn = document.getElementById("disconnectBtn");
+      btn.disabled = true;
+      try {
+        const { data, error } = await sb.functions.invoke("calendar-sync", {
+          body: { action: "disconnect" }
+        });
+        if (error) throw new Error(error.message);
+        if (data?.error) throw new Error(data.error);
+
+        closeModal("connectModal");
+        showAlert("dashAlert", "Calendar disconnected and all imported data deleted.");
+        await loadDashboardData();
+      } catch (err) {
+        alert(err.message || "Disconnect failed.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function populateCourseFilter() {
+      const select = document.getElementById("courseFilter");
+      const currentVal = select.value;
+      const courses = [...new Set(assignments.map((a) => a.course_name).filter(Boolean))].sort();
+      select.innerHTML = `<option value="ALL">All Courses (${courses.length})</option>` +
+        courses.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (courses.includes(currentVal)) select.value = currentVal;
+    }
+
+    function setFilter(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderAssignments();
+    }
+
+    async function toggleComplete(id, checked) {
+      const idx = assignments.findIndex((a) => a.id === id);
+      if (idx !== -1) assignments[idx].is_completed = checked;
+      renderAssignments();
+
+      const { error } = await sb
+        .from("assignments")
+        .update({ is_completed: checked })
+        .eq("id", id)
+        .eq("user_id", currentUser.id);
+
+      if (error) {
+        // Fallback if column name differs
+        await loadDashboardData();
+      }
+    }
+
+    function renderAssignments() {
+      const now = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+
+      let overdueCount = 0;
+      let soonCount = 0;
+      let upcomingCount = 0;
+      let completedCount = 0;
+
+      assignments.forEach((a) => {
+        const dueMs = new Date(a.due_at).getTime();
+        if (a.is_completed) {
+          completedCount++;
+        } else if (dueMs < now) {
+          overdueCount++;
+        } else if (dueMs - now <= dayMs) {
+          soonCount++;
+          upcomingCount++;
+        } else {
+          upcomingCount++;
+        }
+      });
+
+      document.getElementById("statOverdue").textContent = overdueCount;
+      document.getElementById("statSoon").textContent = soonCount;
+      document.getElementById("statUpcoming").textContent = upcomingCount;
+      document.getElementById("statCompleted").textContent = completedCount;
+
+      const courseVal = document.getElementById("courseFilter").value;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = assignments.filter((a) => {
+        const dueMs = new Date(a.due_at).getTime();
+        const isDone = Boolean(a.is_completed);
+
+        if (currentFilter === "completed" && !isDone) return false;
+        if (currentFilter !== "completed" && isDone) return false;
+        if (currentFilter === "overdue" && dueMs >= now) return false;
+        if (currentFilter === "soon" && (dueMs < now || dueMs - now > dayMs)) return false;
+
+        if (courseVal !== "ALL" && a.course_name !== courseVal) return false;
+        if (query && !`${a.title} ${a.course_name} ${a.course_code}`.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("taskList");
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="card empty-state">
+            <strong>No assignments match this view.</strong>
+            <p style="font-size: 13px; margin-top: 6px;">Try switching filter tabs or click <b>Sync Now</b> to fetch the latest STI eLMS tasks.</p>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((a) => {
+        const dueMs = new Date(a.due_at).getTime();
+        const diff = dueMs - now;
+        const isDone = Boolean(a.is_completed);
+        let stateClass = "";
+        let badgeClass = "";
+        let countdownText = formatCountdown(diff);
+
+        if (isDone) {
+          stateClass = "completed";
+          countdownText = "Completed";
+        } else if (diff < 0) {
+          stateClass = "overdue";
+          badgeClass = "overdue";
+        } else if (diff <= dayMs) {
+          stateClass = "soon";
+          badgeClass = "soon";
+        }
+
+        return `
+          <article class="task-card ${stateClass}">
+            <div class="task-left">
+              <input type="checkbox" class="task-check" ${isDone ? "checked" : ""} onchange="toggleComplete('${a.id}', this.checked)" />
+              <div>
+                <span class="course-tag">${escapeHtml(a.course_code || "eLMS")} &bull; ${escapeHtml(a.course_name)}</span>
+                <div class="task-title">${escapeHtml(a.title)}</div>
+                <div class="task-due">
+                  <span>Due: ${formatManilaDate(a.due_at)}</span>
+                  <span class="countdown-badge ${badgeClass}">${countdownText}</span>
+                </div>
+              </div>
+            </div>
+            <div class="task-actions">
+              <button class="btn btn-outline" onclick="openDetail('${a.id}')">Details</button>
+              <a href="${escapeHtml(a.elms_url || "https://elms.sti.edu")}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none;">eLMS</a>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function openDetail(id) {
+      const task = assignments.find((a) => a.id === id);
+      if (!task) return;
+      document.getElementById("detailTitle").textContent = task.title;
+      document.getElementById("detailCourse").textContent = `${task.course_code} — ${task.course_name}`;
+      document.getElementById("detailDue").textContent = `Deadline: ${formatManilaDate(task.due_at)} (${formatCountdown(new Date(task.due_at).getTime() - Date.now())})`;
+      document.getElementById("detailDesc").textContent = task.description || "No additional instructions provided in the STI eLMS calendar entry.";
+      document.getElementById("detailElmsLink").href = task.elms_url || "https://elms.sti.edu";
+      openModal("detailModal");
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter((n) => !n.is_read).length;
+      const badge = document.getElementById("notifBadge");
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      const listEl = document.getElementById("notifList");
+      if (!notifications.length) {
+        listEl.innerHTML = `<p style="text-align:center;color:var(--muted);padding:24px 0;font-size:13px;">No deadline alerts yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = notifications.map((n) => `
+        <div class="notif-item ${n.is_read ? "" : "unread"}">
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;">
+            <strong style="font-size:13px;color:var(--sti-navy);">${escapeHtml(n.title)}</strong>
+            <span style="font-size:11px;color:var(--muted);">${formatManilaDate(n.created_at)}</span>
+          </div>
+          <p style="font-size:13px;color:var(--text);">${escapeHtml(n.body || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    async function markAllNotificationsRead() {
+      if (!currentUser) return;
+      notifications.forEach((n) => (n.is_read = true));
+      renderNotifications();
+      await sb.from("notifications").update({ is_read: true }).eq("user_id", currentUser.id).eq("is_read", false);
+    }
+
+    async function requestBrowserNotifications() {
+      if (!("Notification" in window)) {
+        alert("This browser does not support desktop/mobile push notifications.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        new Notification("STI eLMS Notifier Enabled", {
+          body: "You will receive browser alerts when new tasks or urgent deadlines arrive."
+        });
+      }
+    }
+
+    function formatManilaDate(isoStr) {
+      return new Intl.DateTimeFormat("en-PH", {
+        timeZone: "Asia/Manila",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date(isoStr));
+    }
+
+    function formatCountdown(diffMs) {
+      const abs = Math.abs(diffMs);
+      const mins = Math.floor(abs / 60000);
+      const hrs = Math.floor(mins / 60);
+      const days = Math.floor(hrs / 24);
+      const remHrs = hrs % 24;
+      const remMins = mins % 60;
+
+      let label = days > 0 ? `${days}d ${remHrs}h` : hrs > 0 ? `${hrs}h ${remMins}m` : `${remMins}m`;
+      return diffMs < 0 ? `Overdue by ${label}` : `Due in ${label}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot session listener
+    sb.auth.onAuthStateChange(async (_event, session) => {
+      if (session?.user) {
+        if (!currentUser || currentUser.id !== session.user.id) {
+          await onUserAuthenticated(session.user);
+        }
+      }
+    });
+
+    (async function init() {
+      const { data } = await sb.auth.getSession();
+      if (data?.session?.user) {
+        await onUserAuthenticated(data.session.user);
+      }
+      setInterval(renderAssignments, 60000);
+    })();
   </script>
 </body>
 </html>
