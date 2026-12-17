@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sti-elms-notifier-v3';
+const CACHE_NAME = 'sti-elms-notifier-v4';
 const STATIC_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {

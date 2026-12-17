@@ -612,12 +612,24 @@
       font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       line-height: 1.35;
     }
 
     .task-item.completed .task-heading {
       text-decoration: line-through;
+    }
+
+    .task-desc-preview {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 7px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
     }
 
     .task-meta-line {
@@ -1331,7 +1343,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input id="searchInput" class="search-input" type="search" placeholder="Search assignments..." oninput="renderAssignments()" />
+          <input id="searchInput" class="search-input" type="search" placeholder="Search title, course, or description..." oninput="renderAssignments()" />
         </div>
         <button id="filterDrawerBtn" class="filter-toggle-btn" onclick="toggleCourseDrawer()" title="Filter by Course & Sync">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1521,7 +1533,10 @@
       </div>
       <p id="detailCourse" style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:4px;"></p>
       <p id="detailDue" style="font-size:12.5px;font-weight:700;margin-bottom:14px;"></p>
-      <div id="detailDesc" style="background:var(--surface-muted);border-radius:14px;padding:14px;font-size:13.5px;white-space:pre-wrap;margin-bottom:16px;line-height:1.5;"></div>
+      <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-muted);margin-bottom:6px;">
+        Activity Description &amp; Instructions
+      </div>
+      <div id="detailDesc" style="background:var(--surface-muted);border-radius:14px;padding:14px;font-size:13.5px;white-space:pre-wrap;margin-bottom:16px;line-height:1.55;max-height:46vh;overflow-y:auto;word-break:break-word;"></div>
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <button id="detailToggleDoneBtn" class="btn btn-outline" onclick="toggleDetailComplete()">Mark Completed</button>
         <a id="detailElmsLink" href="https://elms.sti.edu" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="text-decoration:none;">
@@ -1574,7 +1589,6 @@
       });
     }
 
-    // Extract real error details from Supabase FunctionsHttpError
     async function extractFunctionError(error, data) {
       if (data?.error) return String(data.error);
       if (error) {
@@ -1793,11 +1807,16 @@
       ]);
 
       connectionInfo = connRes.data || null;
-      assignments = (assignRes.data || []).map((item) => ({
-        ...item,
-        clean_title: cleanIcsText(item.title),
-        clean_course: cleanIcsText(item.course_name || "STI eLMS")
-      }));
+      assignments = (assignRes.data || []).map((item) => {
+        const cleanDesc = cleanIcsDescription(item.description);
+        return {
+          ...item,
+          clean_title: cleanIcsText(item.title),
+          clean_course: cleanIcsText(item.course_name || "STI eLMS"),
+          clean_desc: cleanDesc,
+          preview_desc: cleanDesc.replace(/\s+/g, " ").trim()
+        };
+      });
       notifications = notifRes.data || [];
 
       renderConnectionState();
@@ -2018,7 +2037,7 @@
         if (currentFilter === "completed" && state !== "completed") return false;
 
         if (courseVal !== "ALL" && a.clean_course !== courseVal) return false;
-        if (query && !`${a.clean_title} ${a.clean_course} ${a.course_code || ""}`.toLowerCase().includes(query)) return false;
+        if (query && !`${a.clean_title} ${a.clean_course} ${a.clean_desc} ${a.course_code || ""}`.toLowerCase().includes(query)) return false;
         return true;
       });
 
@@ -2049,6 +2068,9 @@
 
       const countdownStr = isDone ? "Done" : formatRemaining(diff);
       const countdownClass = state === "overdue" ? "overdue" : state === "soon" ? "soon" : "";
+      const descSnippetHtml = a.preview_desc
+        ? `<div class="task-desc-preview">${escapeHtml(a.preview_desc)}</div>`
+        : "";
 
       return `
         <article class="task-item ${state}" onclick="openDetail('${a.id}')">
@@ -2059,6 +2081,7 @@
               <span class="course-mini">${escapeHtml(a.clean_course)}</span>
             </div>
             <div class="task-heading">${escapeHtml(a.clean_title)}</div>
+            ${descSnippetHtml}
             <div class="task-meta-line">
               <span class="meta-chunk">&#128197; ${formatShortManilaDate(a.due_at)}</span>
               <span class="meta-sep">|</span>
@@ -2194,7 +2217,7 @@
       document.getElementById("detailTitle").textContent = task.clean_title;
       document.getElementById("detailCourse").textContent = task.clean_course;
       document.getElementById("detailDue").textContent = `Due: ${formatManilaDate(task.due_at)} (${formatRemaining(new Date(task.due_at).getTime() - Date.now())})`;
-      document.getElementById("detailDesc").textContent = cleanIcsText(task.description) || "No additional instructions in the STI eLMS calendar entry.";
+      document.getElementById("detailDesc").textContent = task.clean_desc || "No additional instructions provided in this STI eLMS calendar entry.";
       document.getElementById("detailElmsLink").href = task.elms_url || "https://elms.sti.edu";
       document.getElementById("detailToggleDoneBtn").textContent = task.is_completed ? "Mark Incomplete" : "Mark Completed";
       openModal("detailModal");
@@ -2231,7 +2254,7 @@
             <strong style="font-size:13px;">${escapeHtml(cleanIcsText(n.title))}</strong>
             <span style="font-size:11px;color:var(--text-muted);">${formatShortManilaDate(n.created_at)}</span>
           </div>
-          <p style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(cleanIcsText(n.body || n.message || ""))}</p>
+          <p style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(cleanIcsDescription(n.body || n.message || ""))}</p>
         </div>
       `).join("");
     }
@@ -2263,6 +2286,29 @@
         .replace(/\\n/gi, "\n")
         .replace(/\\\\/g, "\\")
         .replace(/^(Course starts|Assignment due|Quiz due|Tarea fecha l[íi]mite|Due)\s*:\s*/i, "")
+        .trim();
+    }
+
+    function cleanIcsDescription(str) {
+      const unescaped = String(str || "")
+        .replace(/\\,/g, ",")
+        .replace(/\\;/g, ";")
+        .replace(/\\n/gi, "\n")
+        .replace(/\\\\/g, "\\");
+
+      const withBreaks = unescaped
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<\/(p|div|h[1-6]|tr)>/gi, "\n")
+        .replace(/<li[^>]*>/gi, "\n• ")
+        .replace(/<\/li>/gi, "")
+        .replace(/<[^>]+>/g, "");
+
+      const textarea = document.createElement("textarea");
+      textarea.innerHTML = withBreaks;
+      return textarea.value
+        .replace(/\u00A0/g, " ")
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
         .trim();
     }
 
