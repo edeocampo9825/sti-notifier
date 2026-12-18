@@ -274,10 +274,54 @@
       font-size: 14px;
       font-weight: 800;
       border: none;
+      padding: 0;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Profile Avatar Preview */
+    .profile-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .profile-avatar-lg {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
+      font-size: 34px;
+      font-weight: 800;
+      border: 3px solid var(--sti-gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* Greeting Section */
@@ -931,15 +975,15 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
       max-width: 680px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
     }
 
     .nav-tab {
@@ -951,8 +995,8 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      padding: 6px 4px 8px;
-      font-size: 11px;
+      padding: 6px 2px 8px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1268,7 +1312,7 @@
           <span id="notifBadge" class="notif-dot hidden">0</span>
         </button>
 
-        <button id="avatarBtn" class="avatar-circle" onclick="switchNavTab('settings')" title="Account & Settings">S</button>
+        <button id="avatarBtn" class="avatar-circle" onclick="switchNavTab('profile')" title="Profile">S</button>
       </div>
     </header>
 
@@ -1402,7 +1446,44 @@
       <div id="calDayTasks" class="task-stack"></div>
     </section>
 
-    <!-- TAB 4: SETTINGS -->
+    <!-- TAB 4: PROFILE -->
+    <section id="viewProfile" class="hidden">
+      <h2 class="section-title">Profile</h2>
+      <p class="section-sub">Customize your profile picture and display details.</p>
+
+      <div class="section-card">
+        <div class="profile-avatar-wrap">
+          <div id="profileAvatarPreview" class="profile-avatar-lg">S</div>
+          <strong id="profileDisplayHeader" style="font-size:16px;font-weight:800;">STI Student</strong>
+          <span id="profileEmailHeader" style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">student@sti.edu.ph</span>
+          <input id="profilePicInput" type="file" accept="image/*" class="hidden" onchange="handleProfilePicChange(event)" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn btn-gold" onclick="document.getElementById('profilePicInput').click()">
+              Change Profile Picture
+            </button>
+            <button id="removeProfilePicBtn" type="button" class="btn btn-outline hidden" onclick="removeProfilePicture()">
+              Remove Photo
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="saveProfileChanges(event)">
+          <div class="field-group">
+            <label for="profileNameInput">Display Name</label>
+            <input id="profileNameInput" class="field-input" type="text" required placeholder="Your Name" />
+          </div>
+          <div class="field-group">
+            <label for="profileSectionInput">Program / Section (Optional)</label>
+            <input id="profileSectionInput" class="field-input" type="text" placeholder="e.g. BSIT - 301A" />
+          </div>
+          <button id="saveProfileBtn" type="submit" class="btn btn-dark" style="width:100%;">
+            Save Profile Changes
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
     <section id="viewSettings" class="hidden">
       <h2 class="section-title">Settings</h2>
       <p class="section-sub">Manage your STI eLMS sync, appearance, and account.</p>
@@ -1435,11 +1516,17 @@
         </div>
 
         <div class="setting-row">
-          <div>
-            <strong style="font-size:14px;display:block;">Browser Push Alerts</strong>
-            <span style="font-size:12px;color:var(--text-muted);">Get notified when new tasks or deadlines arrive</span>
+          <div style="flex:1;min-width:0;">
+            <strong style="font-size:14px;display:block;">Device Push Alerts</strong>
+            <span id="notifStatusDesc" style="font-size:12px;color:var(--text-muted);">Get notified when new tasks or deadlines arrive</span>
           </div>
-          <button class="btn btn-outline" style="padding:7px 12px;font-size:12px;" onclick="requestBrowserNotifications()">Enable</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button id="testNotifBtn" type="button" class="btn btn-outline hidden" style="padding:6px 10px;font-size:11.5px;" onclick="sendTestNotification()">Test</button>
+            <label class="switch" title="Enable or disable notifications">
+              <input id="notifToggleSwitch" type="checkbox" onchange="handleNotificationToggle(this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -1478,6 +1565,13 @@
           <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
         </svg>
         <span>Calendar</span>
+      </button>
+
+      <button class="nav-tab" data-tab="profile" onclick="switchNavTab('profile')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profile</span>
       </button>
 
       <button class="nav-tab" data-tab="settings" onclick="switchNavTab('settings')">
@@ -1566,6 +1660,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_e9ZVhvp8l8k3ETxOYDrymg_P7f3xc3Y";
     const REDIRECT_URL = "https://edeocampo9825.github.io/sti-notifier/";
     const AUTO_SYNC_INTERVAL_MS = 2 * 60 * 60 * 1000; // Every 2 hours
+    const NOTIF_PREF_KEY = "sti_notifier_alerts_enabled";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -1672,10 +1767,13 @@
       document.getElementById("viewHome").classList.toggle("hidden", tab !== "home");
       document.getElementById("viewCourses").classList.toggle("hidden", tab !== "courses");
       document.getElementById("viewCalendar").classList.toggle("hidden", tab !== "calendar");
+      document.getElementById("viewProfile").classList.toggle("hidden", tab !== "profile");
       document.getElementById("viewSettings").classList.toggle("hidden", tab !== "settings");
 
       if (tab === "courses") renderCoursesView();
       if (tab === "calendar") renderCalendarView();
+      if (tab === "profile") renderProfileView();
+      if (tab === "settings") syncNotificationPreferenceUI();
     }
 
     function toggleCourseDrawer() {
@@ -1759,6 +1857,33 @@
       document.getElementById("authSection").classList.remove("hidden");
     }
 
+    function getSavedAvatar(user) {
+      if (!user) return "";
+      return localStorage.getItem(`sti_notifier_avatar_${user.id}`) || user.user_metadata?.avatar_url || "";
+    }
+
+    function applyAvatarUI(user) {
+      if (!user) return;
+      const rawName = user.user_metadata?.full_name || user.email?.split("@")[0] || "STI Student";
+      const initial = rawName.trim().charAt(0).toUpperCase() || "S";
+      const avatarUrl = getSavedAvatar(user);
+
+      const headerBtn = document.getElementById("avatarBtn");
+      const previewEl = document.getElementById("profileAvatarPreview");
+      const removeBtn = document.getElementById("removeProfilePicBtn");
+
+      if (avatarUrl) {
+        const imgTag = `<img src="${escapeHtml(avatarUrl)}" alt="Profile Picture" />`;
+        if (headerBtn) headerBtn.innerHTML = imgTag;
+        if (previewEl) previewEl.innerHTML = imgTag;
+        if (removeBtn) removeBtn.classList.remove("hidden");
+      } else {
+        if (headerBtn) headerBtn.textContent = initial;
+        if (previewEl) previewEl.textContent = initial;
+        if (removeBtn) removeBtn.classList.add("hidden");
+      }
+    }
+
     function updateGreeting(user) {
       const hour = Number(
         new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", hour12: false }).format(new Date())
@@ -1769,9 +1894,98 @@
       const rawName = user.user_metadata?.full_name || user.email?.split("@")[0] || "STI Student";
       const firstName = rawName.trim().split(/\s+/)[0];
       document.getElementById("greetingName").textContent = `${firstName}!`;
-      document.getElementById("avatarBtn").textContent = firstName.charAt(0).toUpperCase();
       document.getElementById("settingsAccountName").textContent = rawName;
       document.getElementById("settingsAccountEmail").textContent = user.email || "";
+      applyAvatarUI(user);
+    }
+
+    function renderProfileView() {
+      if (!currentUser) return;
+      const rawName = currentUser.user_metadata?.full_name || currentUser.email?.split("@")[0] || "STI Student";
+      const section = localStorage.getItem(`sti_notifier_section_${currentUser.id}`) || currentUser.user_metadata?.program_section || "";
+      document.getElementById("profileDisplayHeader").textContent = rawName;
+      document.getElementById("profileEmailHeader").textContent = section
+        ? `${currentUser.email || ""} • ${section}`
+        : (currentUser.email || "");
+      document.getElementById("profileNameInput").value = rawName;
+      document.getElementById("profileSectionInput").value = section;
+      applyAvatarUI(currentUser);
+    }
+
+    function handleProfilePicChange(event) {
+      const file = event.target.files?.[0];
+      if (!file || !currentUser) return;
+      if (!file.type.startsWith("image/")) {
+        showAlert("dashAlert", "Please select a valid image file.", true);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = async () => {
+          const size = 160;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          localStorage.setItem(`sti_notifier_avatar_${currentUser.id}`, dataUrl);
+          applyAvatarUI(currentUser);
+          showAlert("dashAlert", "Profile picture updated!");
+
+          const { data } = await sb.auth.updateUser({ data: { avatar_url: dataUrl } }).catch(() => ({ data: null }));
+          if (data?.user) currentUser = data.user;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    async function removeProfilePicture() {
+      if (!currentUser) return;
+      localStorage.removeItem(`sti_notifier_avatar_${currentUser.id}`);
+      applyAvatarUI(currentUser);
+      showAlert("dashAlert", "Profile picture removed.");
+      const { data } = await sb.auth.updateUser({ data: { avatar_url: "" } }).catch(() => ({ data: null }));
+      if (data?.user) currentUser = data.user;
+    }
+
+    async function saveProfileChanges(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const btn = document.getElementById("saveProfileBtn");
+      const newName = document.getElementById("profileNameInput").value.trim() || currentUser.email?.split("@")[0] || "STI Student";
+      const newSection = document.getElementById("profileSectionInput").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        localStorage.setItem(`sti_notifier_section_${currentUser.id}`, newSection);
+        const { data, error } = await sb.auth.updateUser({
+          data: {
+            full_name: newName,
+            program_section: newSection
+          }
+        });
+        if (error) throw error;
+        if (data?.user) currentUser = data.user;
+        updateGreeting(currentUser);
+        renderProfileView();
+        showAlert("dashAlert", "Profile changes saved!");
+      } catch (err) {
+        showAlert("dashAlert", err.message || "Could not update profile.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Profile Changes";
+      }
     }
 
     async function onUserAuthenticated(user) {
@@ -1780,6 +1994,8 @@
       document.getElementById("appContainer").classList.remove("hidden");
       document.getElementById("bottomNav").classList.remove("hidden");
       updateGreeting(user);
+      renderProfileView();
+      syncNotificationPreferenceUI();
       await loadDashboardData();
       await maybeAutoSyncIfStale();
     }
@@ -2266,16 +2482,125 @@
       await sb.from("notifications").update({ is_read: true }).eq("user_id", currentUser.id).eq("is_read", false);
     }
 
-    async function requestBrowserNotifications() {
+    function isDeviceNotificationsEnabled() {
+      if (!("Notification" in window)) return false;
+      if (Notification.permission !== "granted") return false;
+      const pref = localStorage.getItem(NOTIF_PREF_KEY);
+      return pref === null ? true : pref === "true";
+    }
+
+    function syncNotificationPreferenceUI() {
+      const sw = document.getElementById("notifToggleSwitch");
+      const desc = document.getElementById("notifStatusDesc");
+      const testBtn = document.getElementById("testNotifBtn");
+      if (!sw || !desc) return;
+
       if (!("Notification" in window)) {
-        alert("This browser does not support push notifications.");
+        sw.checked = false;
+        desc.textContent = "On iPhone/iPad, tap Share → Add to Home Screen first to enable alerts.";
+        if (testBtn) testBtn.classList.add("hidden");
         return;
       }
+
+      if (Notification.permission === "denied") {
+        sw.checked = false;
+        localStorage.setItem(NOTIF_PREF_KEY, "false");
+        desc.textContent = "Blocked by browser — allow Notifications in your browser site settings.";
+        if (testBtn) testBtn.classList.add("hidden");
+        return;
+      }
+
+      const active = isDeviceNotificationsEnabled();
+      sw.checked = active;
+      if (testBtn) testBtn.classList.toggle("hidden", !active);
+
+      if (active) {
+        desc.textContent = "Enabled • Tap Test to verify alerts on this device";
+      } else if (Notification.permission === "granted") {
+        desc.textContent = "Disabled • Device alerts muted";
+      } else {
+        desc.textContent = "Off • Toggle on to enable device alerts";
+      }
+    }
+
+    async function showNativeDeviceNotification(title, body, tag = "sti-elms-alert") {
+      if (!isDeviceNotificationsEnabled()) return false;
+      const options = {
+        body,
+        icon: "https://cdn-icons-png.flaticon.com/512/2997/2997322.png",
+        badge: "https://cdn-icons-png.flaticon.com/512/2997/2997322.png",
+        tag,
+        renotify: true,
+        vibrate: [200, 100, 200],
+        data: { url: REDIRECT_URL }
+      };
+
+      if ("serviceWorker" in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && typeof reg.showNotification === "function") {
+            await reg.showNotification(title, options);
+            return true;
+          }
+        } catch (_) {}
+      }
+
+      try {
+        new Notification(title, options);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function handleNotificationToggle(enabled) {
+      const sw = document.getElementById("notifToggleSwitch");
+      if (!("Notification" in window)) {
+        if (sw) sw.checked = false;
+        alert("This browser does not support notifications. On iPhone/iPad, tap Share → Add to Home Screen first.");
+        syncNotificationPreferenceUI();
+        return;
+      }
+
+      if (!enabled) {
+        localStorage.setItem(NOTIF_PREF_KEY, "false");
+        syncNotificationPreferenceUI();
+        showAlert("dashAlert", "Device alerts disabled. You can re-enable them anytime in Settings.");
+        return;
+      }
+
       const perm = await Notification.requestPermission();
       if (perm === "granted") {
-        new Notification("STI eLMS Notifier Enabled", {
-          body: "You will receive alerts when new assignments or urgent deadlines arrive."
-        });
+        localStorage.setItem(NOTIF_PREF_KEY, "true");
+        syncNotificationPreferenceUI();
+        await showNativeDeviceNotification(
+          "STI eLMS Notifier Enabled",
+          "You will now receive alerts for new tasks and upcoming deadlines.",
+          "sti-elms-welcome"
+        );
+        showAlert("dashAlert", "Device notifications enabled!");
+      } else {
+        localStorage.setItem(NOTIF_PREF_KEY, "false");
+        if (sw) sw.checked = false;
+        syncNotificationPreferenceUI();
+        showAlert(
+          "dashAlert",
+          "Notifications are blocked by your browser. Allow Notifications in your browser site settings.",
+          true
+        );
+      }
+    }
+
+    async function sendTestNotification() {
+      const ok = await showNativeDeviceNotification(
+        "STI eLMS Test Alert",
+        "Your device notifications are working properly!",
+        `sti-elms-test-${Date.now()}`
+      );
+      if (ok) {
+        showAlert("dashAlert", "Test notification sent! Check your notification bar.");
+      } else {
+        showAlert("dashAlert", "Could not display notification. Check browser notification permissions.", true);
       }
     }
 
@@ -2393,11 +2718,13 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
+        syncNotificationPreferenceUI();
         maybeAutoSyncIfStale();
       }
     });
 
     (async function init() {
+      syncNotificationPreferenceUI();
       const { data } = await sb.auth.getSession();
       if (data?.session?.user) {
         await onUserAuthenticated(data.session.user);
